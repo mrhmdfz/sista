@@ -1,0 +1,12 @@
+{
+	"scripts": {
+		"build": "npx tailwindcss -o ./assets/css/style.css --minify",
+		"watch": "npx tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/style.css --watch"
+	},
+	"devDependencies": {
+		"tailwindcss": "^3.4.4"
+	},
+	"dependencies": {
+		"daisyui": "^4.12.2"
+	}
+}
