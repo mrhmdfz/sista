@@ -1,26 +1,26 @@
 <div class="page-heading">
-    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+    <div class="flex-wrap mb-4 d-flex justify-content-between align-items-center">
         <div>
-            <h4 class="fw-bold text-primary mb-1"><i class="bi bi-calendar-event me-2"></i> Atur Jadwal
+            <h4 class="mb-1 fw-bold text-primary"><i class="bi bi-calendar-event me-2"></i> Atur Jadwal
                 Seminar</h4>
-            <p class="text-muted small mb-0">Tentukan dosen penguji dan jadwal seminar mahasiswa.</p>
+            <p class="mb-0 text-muted small">Tentukan dosen penguji dan jadwal seminar mahasiswa.</p>
         </div>
         <div class="">
             <a href="<?= base_url('admin/seminar/export_pdf'); ?>" target="_blank"
-                class="btn btn-outline-danger btn-sm shadow-sm">
+                class="shadow-sm btn btn-outline-danger btn-sm">
                 <i class="bi bi-filetype-pdf me-1"></i> Export PDF
             </a>
-            <button class="btn btn-primary btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#modalSeminar">
+            <button class="shadow-sm btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalSeminar">
                 <i class="bi bi-plus-lg me-1"></i> Tambah Jadwal
             </button>
         </div>
     </div>
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="border-0 shadow-sm card rounded-4">
         <div class="card-body">
             <?php if (!empty($proposal) || !empty($komprehensif || !empty($hasil))): ?>
             <!-- SEMINAR PROPOSAL -->
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-journal-text me-2"></i> Seminar Proposal</h5>
-            <div class="table-responsive mb-3">
+            <h5 class="mb-3 fw-bold text-primary"><i class="bi bi-journal-text me-2"></i> Seminar Proposal</h5>
+            <div class="mb-3 table-responsive">
                 <?php if ($proposal): ?>
                 <table class="table align-middle table-bordered">
                     <thead class="text-center">
@@ -71,12 +71,12 @@
                     </tbody>
                 </table>
                 <?php else: ?>
-                <div class="alert alert-warning text-center fw-bold">Belum ada jadwal Seminar Proposal.</div>
+                <div class="text-center alert alert-warning fw-bold">Belum ada jadwal Seminar Proposal.</div>
                 <?php endif; ?>
             </div>
             <!-- SEMINAR HASIL -->
-            <h5 class="fw-bold text-primary mb-3"><i class="bi bi-journal-text me-2"></i> Seminar Hasil</h5>
-            <div class="table-responsive mb-3">
+            <h5 class="mb-3 fw-bold text-primary"><i class="bi bi-journal-text me-2"></i> Seminar Hasil</h5>
+            <div class="mb-3 table-responsive">
                 <?php if ($hasil): ?>
                 <table class="table align-middle table-bordered">
                     <thead class="text-center">
@@ -127,11 +127,11 @@
                     </tbody>
                 </table>
                 <?php else: ?>
-                <div class="alert alert-warning text-center fw-bold">Belum ada jadwal Seminar Hasil.</div>
+                <div class="text-center alert alert-warning fw-bold">Belum ada jadwal Seminar Hasil.</div>
                 <?php endif; ?>
             </div>
             <!-- SEMINAR KOMPREHENSIF -->
-            <h5 class="fw-bold text-success mb-3"><i class="bi bi-journal-check me-2"></i> Seminar Komprehensif</h5>
+            <h5 class="mb-3 fw-bold text-success"><i class="bi bi-journal-check me-2"></i> Seminar Komprehensif</h5>
             <div class="table-responsive">
                 <?php if ($komprehensif): ?>
                 <table class="table align-middle table-bordered">
@@ -183,11 +183,11 @@
                     </tbody>
                 </table>
                 <?php else: ?>
-                <div class="alert alert-warning text-center fw-bold">Belum ada jadwal Seminar Komprehensif.</div>
+                <div class="text-center alert alert-warning fw-bold">Belum ada jadwal Seminar Komprehensif.</div>
                 <?php endif; ?>
             </div>
             <?php else: ?>
-            <div class="alert alert-warning text-center fw-bold">
+            <div class="text-center alert alert-warning fw-bold">
                 <i class="bi bi-info-circle me-2"></i> Belum ada jadwal seminar yang dibuat.
             </div>
             <?php endif; ?>
@@ -198,7 +198,7 @@
 <!-- Modal Tambah Jadwal -->
 <div class="modal fade" id="modalSeminar" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow">
+        <div class="border-0 shadow modal-content rounded-4">
             <form action="<?= base_url('admin/seminar/save'); ?>" method="POST">
                 <div class="modal-header rounded-top-4">
                     <h5 class="modal-title"><i class="bi bi-calendar-plus me-2"></i> Tambah Jadwal Seminar</h5>
@@ -206,7 +206,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="row g-3">
-                        <div class="col-md-6 mb-3">
+                        <div class="mb-3 col-md-6">
                             <label class="form-label fw-semibold">Tipe Seminar</label>
                             <select name="tipe" class="form-select" required>
                                 <option value="proposal">Seminar Proposal</option>
@@ -284,7 +284,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer border-0">
+                <div class="border-0 modal-footer">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-primary">Simpan</button>
                 </div>
@@ -317,8 +317,26 @@ document.getElementById('selectMahasiswa').addEventListener('change', function()
             u.innerHTML = '<option value="">-- Pilih Dosen --</option>';
             p.innerHTML = '<option value="">-- Pilih Dosen --</option>';
             data.forEach(d => {
-                u.innerHTML += `<option value="${d.id_dosen}">${d.nama} (${d.nidn})</option>`;
-                p.innerHTML += `<option value="${d.id_dosen}">${d.nama} (${d.nidn})</option>`;
+                // pisahkan per tipe_pembimbing dosen
+                if (d.tipe_pembimbing === '1') {
+                    const optionU = document.createElement('option');
+                    optionU.value = d.id_dosen;
+                    optionU.textContent = d.nama + " (P1)";
+                    u.appendChild(optionU);
+                    const optionP = document.createElement('option');
+                    optionP.value = d.id_dosen;
+                    optionP.textContent = d.nama + " (P1)";
+                    p.appendChild(optionP);
+                } else if (d.tipe_pembimbing === '2') {
+                    const optionU = document.createElement('option');
+                    optionU.value = d.id_dosen;
+                    optionU.textContent = d.nama + " (P2)";
+                    u.appendChild(optionU);
+                    const optionP = document.createElement('option');
+                    optionP.value = d.id_dosen;
+                    optionP.textContent = d.nama +" (P2)";
+                    p.appendChild(optionP);
+                }
             });
         });
 });

@@ -82,7 +82,7 @@ class Dosen_model extends CI_Model
             ->get_compiled_select();
 
         // ambil semua dosen kecuali yang nidn-nya sudah jadi pembimbing
-        $this->db->select('id_dosen, nidn, nama');
+        $this->db->select('id_dosen, nidn, nama, tipe_pembimbing');
         $this->db->from('tbl_dosen');
         $this->db->where("nidn NOT IN ($sub)", null, false);
         $this->db->order_by('nama', 'ASC');

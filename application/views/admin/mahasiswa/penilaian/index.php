@@ -7,7 +7,7 @@
             <div class="col-12 col-md-6">
                 <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                     <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="<?= base_url('mahasiswa/dashboard'); ?>">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="<?= base_url('admin/dashboard'); ?>">Dashboard</a></li>
                         <li class="breadcrumb-item active" aria-current="page">Penilaian</li>
                     </ol>
                 </nav>
@@ -17,7 +17,7 @@
 </div>
 
 <section class="section">
-    <div class="card shadow-sm border-0">
+    <div class="border-0 shadow-sm card">
         <div class="card-body">
             <h5 class="mb-3">
                 <i class="bi bi-person-lines-fill"></i>
@@ -40,7 +40,7 @@
 
             <?php foreach ($grouped as $tipe => $list): ?>
             <div class="mb-4">
-                <h5 class="fw-bold mb-3 text-primary">
+                <h5 class="mb-3 fw-bold text-primary">
                     <i class="bi bi-journal-check"></i> Seminar <?= ucfirst($tipe); ?>
                 </h5>
 
@@ -52,16 +52,16 @@
                 $count++;
             ?>
                     <div class="col-lg-6 col-md-12">
-                        <div class="card border border-light shadow-sm">
+                        <div class="border shadow-sm card border-light">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <h6 class="fw-bold mb-1">
+                                    <h6 class="mb-1 fw-bold">
                                         <i class="bi bi-person-badge"></i> <?= $n['nama_dosen']; ?>
                                     </h6>
                                     <span
                                         class="badge bg-success fs-6"><?= number_format($n['total_nilai'], 2); ?></span>
                                 </div>
-                                <p class="text-muted small mb-2">Penilai: <?= $n['nama_dosen']; ?></p>
+                                <p class="mb-2 text-muted small">Penilai: <?= $n['nama_dosen']; ?></p>
 
                                 <button class="btn btn-sm btn-outline-primary w-100 toggle-detail"
                                     data-target="#detail-<?= $n['id_nilai']; ?>">
