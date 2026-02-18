@@ -1,7 +1,3 @@
-db_sista_usr
-@sista_DB
-sista_itpa_usr
-
 Admin:
 1. Data dosen - Done
 2. Data mahasiswa - Done
