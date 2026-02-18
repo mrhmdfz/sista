@@ -19,7 +19,7 @@
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="mb-0 card-title">Daftar Data <?=$title;?></h5>
-            <a class="btn btn-outline-primary" href="<?=base_url('admin/users/add');?>">Tambah Pengguna</a>
+            <a class="btn btn-outline-primary" href="<?=base_url('admin/users/add');?>">Tambah Admin</a>
         </div>
         <div class="card-body">
             <ul class="nav nav-tabs" id="usersRoleTabs" role="tablist">
@@ -50,7 +50,7 @@
                                     <th>Nama</th>
                                     <!-- <th>Username</th> -->
                                     <th>Role</th>
-                                    <th>Status</th>
+                                    <th>Program Studi</th>
                                     <th>Foto</th>
                                     <th class="text-center">Action</th>
                                 </tr>
@@ -63,11 +63,11 @@
                                     <!-- <td><?=$u['username'];?></td> -->
                                     <td><div class="badge bg-success">Admin</div></td>
                                     <td>
-                                        <?php if ((int)$u['status'] === 1): ?>
-                                            <div class="badge bg-success">Aktif</div>
+                                        <?php if ($u['prodi'] == null): ?>
+                                            <div class="text-white badge bg-secondary">Tidak ada</div>
                                         <?php else: ?>
-                                            <div class="badge bg-danger">Non-Aktif</div>
-                                        <?php endif; ?>
+                                            <div class="text-white badge bg-info"><?=$u['prodi'];?></div>
+                                        <?php endif;?>
                                     </td>
                                     <td class="text-center align-middle">
                                         <button type="button" class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#gambar<?=$u['id_user'];?>">

@@ -6,7 +6,7 @@ class Skripsi extends CI_Controller
     public function __construct()
     {
         parent::__construct();
-        $this->load->model(['Skripsi_model', 'Mahasiswa_model']);
+        $this->load->model(['Skripsi_model', 'Mahasiswa_model', 'Pembimbing_model']);
         $this->load->library('upload');
 
         if ($this->session->userdata('logged_in') != true || $this->session->userdata('role') != 3) {
@@ -19,7 +19,23 @@ class Skripsi extends CI_Controller
     {
         $data = Config('Skripsi/Jurnal');
         $id_user = $this->session->userdata('id');
-
+        $data['mahasiswa'] = $this->Mahasiswa_model->getByUserId($id_user);
+        if (!$data['mahasiswa']) {
+            $this->session->set_flashdata('danger', 'Data mahasiswa tidak ditemukan.');
+            redirect('admin/dashboard');
+            return;
+        }
+        $data['pembimbing'] = $this->Pembimbing_model->getApprovedPembimbingByMahasiswa($data['mahasiswa']['id_user']);
+        $approvedCount = 0;
+        foreach ($data['pembimbing'] as $pb) {
+            if ($pb['status'] == 'Disetujui') {
+                $approvedCount++;
+            }
+        }
+        if ($approvedCount < 2) {
+            $this->session->set_flashdata('danger', 'Lengkapi kedua pembimbing terlebih dahulu!');
+            redirect('mahasiswa/pilihpembimbing');
+        }
         $data['skripsi'] = $this->db->get_where('tbl_skripsi', ['id_mahasiswa' => $id_user])->row_array();
         $this->template->load('admin/layout/template', 'admin/mahasiswa/skripsi/index', $data);
     }

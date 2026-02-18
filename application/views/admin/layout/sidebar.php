@@ -54,7 +54,22 @@
                         <span>Dashboard</span>
                     </a>
                 </li>
-                <?php if ($this->session->userdata('role') == 1) : ?>
+                <?php if ($this->session->userdata('role') == 1):?>
+                <?php $is_bendahara = strtolower($this->session->userdata('username')) == "bendahara"; ?>
+                <?php if ($is_bendahara): ?>
+                <li class="sidebar-item <?= ($this->uri->segment(2)==='keuangan') ? 'active' : '' ?>">
+                    <a href="<?=base_url('admin/keuangan');?>" class='sidebar-link'>
+                        <i class="bi bi-currency-dollar"></i>
+                        <span>Keuangan</span>
+                    </a>
+                </li>
+                <li class="sidebar-item <?= ($this->uri->segment(2)==='konfigurasi') ? 'active' : '' ?>">
+                    <a href="<?=base_url('admin/konfigurasi');?>" class='sidebar-link'>
+                        <i class="bi bi-gear-fill"></i>
+                        <span>Konfigurasi</span>
+                    </a>
+                </li>
+                <?php else: ?>
                 <li class="sidebar-title">Data</li>
                 <li class="sidebar-item <?= ($this->uri->segment(2)==='dosen') ? 'active' : '' ?>">
                     <a href="<?=base_url('admin/dosen');?>" class='sidebar-link'>
@@ -74,6 +89,13 @@
                         <span>Pembimbing</span>
                     </a>
                 </li>
+                <?php if (!is_admin_prodi()): ?>
+                <li class="sidebar-item <?= ($this->uri->segment(2)==='konsentrasi') ? 'active' : '' ?>">
+                    <a href="<?=base_url('admin/konsentrasi');?>" class='sidebar-link'>
+                        <i class="bi bi-tags-fill"></i>
+                        <span>Konsentrasi</span>
+                    </a>
+                </li>
                 <li class="sidebar-item <?= ($this->uri->segment(2)==='prodi') ? 'active' : '' ?>">
                     <a href="<?=base_url('admin/prodi');?>" class='sidebar-link'>
                         <i class="bi bi-journal-bookmark-fill"></i>
@@ -86,10 +108,11 @@
                         <span>Bidang Keahlian</span>
                     </a>
                 </li>
+                <?php endif; ?>
                 <li class="sidebar-item <?= ($this->uri->segment(2)==='ajuanjudul') ? 'active' : '' ?>">
                     <a href="<?=base_url('admin/ajuanjudul');?>" class='sidebar-link'>
                         <i class="bi bi-bookmark-check-fill"></i>
-                        <span>Ajuan Judul Skripsi</span>
+                        <span>Pengajuan Judul</span>
                     </a>
                 </li>
                 <li class="sidebar-title">Monitoring</li>
@@ -103,6 +126,12 @@
                     <a href="<?=base_url('admin/bimbingan');?>" class='sidebar-link'>
                         <i class="bi bi-chat-dots-fill"></i>
                         <span>Bimbingan Online</span>
+                    </a>
+                </li>
+                <li class="sidebar-item <?= ($this->uri->segment(2)==='pengajuan') ? 'active' : '' ?>">
+                    <a href="<?=base_url('admin/pengajuan');?>" class='sidebar-link'>
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>Verifikasi Pengajuan TA</span>
                     </a>
                 </li>
                 <li class="sidebar-title">Pengaturan</li>
@@ -124,6 +153,7 @@
                         <span>Kuota Pembimbing</span>
                     </a>
                 </li>
+                <?php if (!is_admin_prodi()): ?>
                 <li class="sidebar-title">Pengguna</li>
                 <li class="sidebar-item <?= ($this->uri->segment(2)==='users') ? 'active' : '' ?>">
                     <a href="<?=base_url('admin/users');?>" class='sidebar-link'>
@@ -131,6 +161,8 @@
                         <span>Kelola Pengguna</span>
                     </a>
                 </li>
+                <?php endif; ?>
+                <?php endif; ?>
                 <?php elseif ($this->session->userdata('role') == 2) : ?>
                 <li class="sidebar-title">Persetujuan</li>
                 <li class="sidebar-item <?= ($this->uri->segment(2)==='ajuanjudul') ? 'active' : '' ?>">
@@ -167,6 +199,12 @@
                     </a>
                 </li>
                 <?php elseif ($this->session->userdata('role') == 3) : ?>
+                <li class="sidebar-item <?= ($this->uri->segment(2)==='pengajuan') ? 'active' : '' ?>">
+                    <a href="<?=base_url('mahasiswa/pengajuan');?>" class='sidebar-link'>
+                        <i class="bi bi-chat-dots-fill"></i>
+                        <span>Berkas Pengajuan TA</span>
+                    </a>
+                </li>
                 <li class="sidebar-title">Skripsi</li>
                 <li class="sidebar-item <?= ($this->uri->segment(2)==='pilihpembimbing') ? 'active' : '' ?>">
                     <a href="<?=base_url('mahasiswa/pilihpembimbing');?>" class='sidebar-link'>

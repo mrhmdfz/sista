@@ -22,7 +22,7 @@
                 <div class="card-header d-flex flex-column align-items-center justify-content-center">
                     <h4 class="card-title">Detail <?=$title;?></h4>
                     <?php if ($users['photo'] == null) : ?>
-                        <img style="
+                    <img style="
                             width: 250px;
                             height: 250px;
                             object-fit: cover;
@@ -32,7 +32,7 @@
                             border: 2px solid #ddd;
                         " src="<?=base_url('assets/img/default-profile.jpg');?>" alt="Foto">
                     <?php else : ?>
-                        <img style="
+                    <img style="
                             width: 250px;
                             height: 250px;
                             object-fit: cover;
@@ -41,7 +41,7 @@
                             padding: 5px;
                             border: 2px solid #ddd;
                         " src="<?=base_url('uploads/photo/');?><?=$users['photo'];?>" alt="Foto">
-                    <?php endif;?>  
+                    <?php endif;?>
                 </div>
                 <div class="card-body">
                     <div class="form-body">
@@ -75,6 +75,18 @@
                                 <?=form_error('level');?>
                             </div>
                         </div>
+                        <?php if ($users['role'] == "1") : ?>
+                        <div class="form-group">
+                            <label for="prodi">Program Studi</label>
+                            <?php if (empty($users['prodi'])): ?>
+                            <input type="text" class="form-control" id="prodi" name="prodi" value="Tidak ada prodi"
+                                readonly>
+                            <?php else : ?>
+                            <input type="text" class="form-control" id="prodi" name="prodi"
+                                value="<?=$users['prodi'];?>" readonly>
+                            <?php endif; ?>
+                        </div>
+                        <?php endif; ?>
                         <div class="form-group">
                             <label for="status">Status</label>
                             <select name="status" id="status" class="form-control" disabled>

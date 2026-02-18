@@ -25,6 +25,9 @@
         href="<?=base_url('assets/mazer/');?>extensions/datatables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css">
     <!-- Multitag -->
     <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet">
+    <!-- Date -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <style>
     #fileNamePreview {
         white-space: nowrap;
@@ -67,7 +70,82 @@
     <script src="<?=base_url('assets/mazer/');?>extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
     <script src="<?=base_url('assets/mazer/');?>compiled/js/app.js"></script>
     <script src="<?=base_url('assets/mazer/');?>extensions/jquery/jquery.min.js"></script>
+    <!-- AI -->
+    <script>
+    $(document).ready(function() {
+        $('#btnGenerate').click(function() {
+            $('#generatorResult').html(`
+          <div class="text-center py-4">
+            <div class="spinner-border text-primary mb-2" role="status"></div>
+            <p class="text-muted small">Sedang mencari ide judul terbaik untuk kamu...</p>
+          </div>
+        `);
 
+            $.ajax({
+                url: '<?= base_url("mahasiswa/api/judulgenerator/generate"); ?>',
+                method: 'GET',
+                success: function(response) {
+                    $('#generatorResult').hide(); // untuk animasi fadeIn
+                    if (response.result) {
+                        let cleanText = response.result
+                            .replace(/\n{2,}/g, '<br>')
+                            .replace(/\n/g, '<br>')
+                            .replace(/([0-9]+\.)/g, '<b>$1</b>');
+
+                        $('#generatorResult').html(`
+                        <div class="alert alert-light border-start border-3 border-primary shadow-sm p-3" style="animation: fadeIn 0.5s ease;">
+                            ${cleanText}
+                        </div>
+                    `).fadeIn(400);
+                    } else {
+                        $('#generatorResult').html(`
+                        <div class="alert alert-danger shadow-sm" style="animation: fadeIn 0.5s ease;">
+                            <i class="bi bi-exclamation-triangle"></i> ${response.error || 'Terjadi kesalahan saat memuat ide.'}
+                        </div>
+                    `).fadeIn(400);
+                    }
+                },
+                error: function(xhr) {
+                    let msg = 'Gagal terhubung ke server.';
+                    if (xhr.status === 429) msg =
+                        'Gagal terhubung ke server.';
+                    if (xhr.status >= 500) msg =
+                        'Gagal terhubung ke server.';
+
+                    $('#generatorResult').html(`
+                    <div class="alert alert-danger shadow-sm" style="animation: fadeIn 0.5s ease;">
+                        <i class="bi bi-wifi-off"></i> ${msg}
+                    </div>
+                `);
+                }
+            });
+        });
+
+        // Klik nomor judul → isi otomatis
+        $(document).on('click', '#generatorResult b', function() {
+            const selectedText = $(this).nextUntil('b').text().trim();
+            if (selectedText) {
+                $('#judul').val(selectedText);
+                $('html, body').animate({
+                    scrollTop: $('#judul').offset().top - 100
+                }, 'smooth');
+                $('#judul').focus();
+                $('#judul').addClass('border-success shadow-sm');
+                setTimeout(() => $('#judul').removeClass('border-success shadow-sm'), 1000);
+            }
+        });
+    });
+    $('<style>@keyframes fadeIn {from {opacity: 0;} to {opacity: 1;}}</style>').appendTo('head');
+    </script>
+
+    <!-- Date -->
+    <script>
+    flatpickr("#exportTanggal", {
+        dateFormat: "d/m/Y", // tampilan dd/mm/yyyy
+        altInput: true,
+        altFormat: "d/m/Y",
+    });
+    </script>
     <!-- Multitag -->
     <script src="<?=base_url('assets/js/');?>tagify.min.js"></script>
     <script>

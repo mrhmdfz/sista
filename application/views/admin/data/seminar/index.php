@@ -6,10 +6,15 @@
             <p class="mb-0 text-muted small">Tentukan dosen penguji dan jadwal seminar mahasiswa.</p>
         </div>
         <div class="">
-            <a href="<?= base_url('admin/seminar/export_pdf'); ?>" target="_blank"
-                class="shadow-sm btn btn-outline-danger btn-sm">
-                <i class="bi bi-filetype-pdf me-1"></i> Export PDF
-            </a>
+            <button class="shadow-sm btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalExport">
+                <i class="bi bi-filetype-pdf me-1"></i> Cetak Jadwal
+            </button>
+            <!-- <a href="<?= base_url('admin/seminar/export_pdf_rekap'); ?>" class="btn btn-outline-danger btn-sm" target="_blank">
+                <i class="fa fa-file-pdf"></i> Rekap Dosen
+            </a> -->
+            <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalRekap">
+                <i class="bi bi-file-earmark-pdf"></i> Rekap Dosen
+            </button>
             <button class="shadow-sm btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalSeminar">
                 <i class="bi bi-plus-lg me-1"></i> Tambah Jadwal
             </button>
@@ -17,7 +22,7 @@
     </div>
     <div class="border-0 shadow-sm card rounded-4">
         <div class="card-body">
-            <?php if (!empty($proposal) || !empty($komprehensif || !empty($hasil))): ?>
+            <?php if (!empty($proposal) || !empty($hasil) || !empty($komprehensif)): ?>
             <!-- SEMINAR PROPOSAL -->
             <h5 class="mb-3 fw-bold text-primary"><i class="bi bi-journal-text me-2"></i> Seminar Proposal</h5>
             <div class="mb-3 table-responsive">
@@ -59,6 +64,11 @@
                                 <a href="<?= base_url('admin/seminar/detail/'.$s['id_seminar']); ?>"
                                     class="btn btn-sm btn-outline-primary rounded-pill">
                                     <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="<?= base_url('admin/seminar/absen_pdf/'.$s['id_seminar']); ?>" 
+                                    target="_blank"
+                                    class="btn btn-sm btn-outline-secondary rounded-pill">
+                                    <i class="bi bi-printer"></i>
                                 </a>
                                 <a href="<?= base_url('admin/seminar/delete/'.$s['id_seminar']); ?>"
                                     class="btn btn-sm btn-outline-danger rounded-pill"
@@ -116,6 +126,11 @@
                                     class="btn btn-sm btn-outline-primary rounded-pill">
                                     <i class="bi bi-eye"></i>
                                 </a>
+                                <a href="<?= base_url('admin/seminar/absen_pdf/'.$s['id_seminar']); ?>" 
+                                    target="_blank"
+                                    class="btn btn-sm btn-outline-secondary rounded-pill">
+                                    <i class="bi bi-printer"></i>
+                                </a>
                                 <a href="<?= base_url('admin/seminar/delete/'.$s['id_seminar']); ?>"
                                     class="btn btn-sm btn-outline-danger rounded-pill"
                                     onclick="return confirm('Hapus jadwal ini?');">
@@ -171,6 +186,11 @@
                                 <a href="<?= base_url('admin/seminar/detail/'.$s['id_seminar']); ?>"
                                     class="btn btn-sm btn-outline-primary rounded-pill">
                                     <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="<?= base_url('admin/seminar/absen_pdf/'.$s['id_seminar']); ?>" 
+                                    target="_blank"
+                                    class="btn btn-sm btn-outline-secondary rounded-pill">
+                                    <i class="bi bi-printer"></i>
                                 </a>
                                 <a href="<?= base_url('admin/seminar/delete/'.$s['id_seminar']); ?>"
                                     class="btn btn-sm btn-outline-danger rounded-pill"
@@ -292,6 +312,76 @@
         </div>
     </div>
 </div>
+<!-- Modal Pilih Tipe Seminar -->
+<div class="modal fade" id="modalRekap" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="border-0 shadow modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-people-fill me-2"></i> Rekap Dosen Penguji
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="formRekap" action="<?= base_url('admin/seminar/export_rekap_pdf'); ?>" method="get" target="_blank">
+          <label class="form-label fw-semibold">Pilih Tipe Seminar</label>
+          <select name="tipe" class="form-select" required>
+            <option value="" selected disabled>-- Pilih Tipe Seminar --</option>
+            <option value="proposal">Seminar Proposal</option>
+            <option value="hasil">Seminar Hasil</option>
+            <option value="komprehensif">Ujian Komprehensif</option>
+          </select>
+        </form>
+      </div>
+
+      <div class="border-0 modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+        <button type="submit" form="formRekap" class="btn btn-danger">
+          <i class="bi bi-file-earmark-pdf me-1"></i> Export
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Export PDF -->
+<div class="modal fade" id="modalExport" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="border-0 shadow modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-file-earmark-pdf me-2"></i> Export PDF per Tanggal</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="formExportPdf">
+          <label class="form-label fw-semibold">Pilih Tanggal Seminar</label>
+          <input placeholder="dd/mm/yyyy" type="date" id="exportTanggal" name="tanggal" class="form-control" required>
+        </form>
+      </div>
+      <div class="border-0 modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+        <button type="button" id="btnExportPdf" class="btn btn-danger">
+          <i class="bi bi-printer me-1"></i> Export
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('btnExportPdf').addEventListener('click', function() {
+    const tanggal = document.getElementById('exportTanggal').value;
+    if (!tanggal) {
+        alert('Pilih tanggal terlebih dahulu!');
+        return;
+    }
+
+    // Buka PDF berdasarkan tanggal
+    window.open(`<?= base_url('admin/seminar/export_pdf?tanggal='); ?>${tanggal}`, '_blank');
+    const modal = bootstrap.Modal.getInstance(document.getElementById('modalExport'));
+    modal.hide();
+});
+</script>
 
 <script>
 document.getElementById('selectMahasiswa').addEventListener('change', function() {

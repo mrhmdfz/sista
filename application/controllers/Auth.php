@@ -50,6 +50,7 @@ class Auth extends CI_Controller
                     'fullname' => $user['fullname'],
                     'role' => $user['role'],
                     'status' => $user['status'],
+                    'prodi' => $user['prodi'],
                     'photo' => $user['photo']
                 ]);
                 

@@ -48,10 +48,13 @@
                                 <?=$this->session->userdata('fullname');?>!</h6>
                         </li>
                         <li>
+                            <?php $is_bendahara = strtolower($this->session->userdata('username')) == "bendahara"; ?>
+                            <?php if (!$is_bendahara): ?>
                             <a class="dropdown-item"
                                 href="<?=base_url('admin/users/detail/' . $this->session->userdata('id'));?>">
                                 <i class="bi bi-person me-2"></i> Ubah Pengguna
                             </a>
+                            <?php endif;?>
                         </li>
                         <li>
                             <hr class="dropdown-divider">

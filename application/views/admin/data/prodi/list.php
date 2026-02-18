@@ -36,7 +36,8 @@
                             <th class="text-center" style="width: 50px;">No</th>
                             <th>Kode</th>
                             <th>Program Studi</th>
-                            <th>Deskripsi</th>
+                            <th>Ketua Program Studi</th>
+                            <th>NIDN</th>
                             <th style="width: 120px;" class="text-center">Action</th>
                         </tr>
                     </thead>
@@ -46,7 +47,8 @@
                             <td class="text-center"><?=$no++;?></td>
                             <td><div class="badge bg-info"><?=$i['kode_prodi'];?></div></td>
                             <td><?=$i['nama_prodi'];?></td>
-                            <td><?=$i['deskripsi'];?></td>
+                            <td><?=$i['ketua_prodi'];?></td>
+                            <td><?=$i['nidn_ketua_prodi'];?></td>
                             <td class="text-center">
                                 <a href="<?=base_url('admin/prodi/edit/' . $i['id_prodi']);?>"
                                     class="btn btn-outline-warning btn-sm">

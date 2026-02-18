@@ -57,17 +57,24 @@
 
                             <div class="form-group">
                                 <label for="prodi">Program Studi</label>
+                                <?php if (count($prodi) == 1): ?>
+                                <!-- Jika admin punya 1 prodi -->
+                                <input type="hidden" name="prodi" value="<?=$prodi[0]['nama_prodi'];?>">
+                                <input type="text" class="form-control"
+                                    value="<?=$prodi[0]['kode_prodi']?> - <?=$prodi[0]['nama_prodi']?>" readonly>
+                                <?php else: ?>
+                                <!-- Kalau superadmin -->
                                 <select name="prodi" id="prodi" class="form-control">
-                                    <option value="" disabled selected>- Pilih Program Studi -</option>
+                                    <option value="">- Pilih Program Studi -</option>
                                     <?php foreach ($prodi as $p): ?>
                                     <option value="<?=$p['nama_prodi']?>" <?=set_select('prodi', $p['nama_prodi'])?>>
                                         <?=$p['kode_prodi']?> - <?=$p['nama_prodi']?>
                                     </option>
                                     <?php endforeach; ?>
                                 </select>
+                                <?php endif; ?>
                                 <div class="text-danger"><?=form_error('prodi');?></div>
                             </div>
-
                             <div class="form-group">
                                 <label for="tipe_pembimbing">Tipe Pembimbing</label>
                                 <select name="tipe_pembimbing" id="tipe_pembimbing" class="form-control">
@@ -84,7 +91,7 @@
                                     placeholder="Masukkan beberapa bidang keahlian"
                                     value="<?=set_value('bidang_keahlian');?>" />
                                 <div class="text-danger"><?=form_error('bidang_keahlian');?></div>
-                                <div class="badge bg-info mt-3">
+                                <div class="mt-3 badge bg-info">
                                     <strong>Catatan!</strong> Pisahkan bidang keahlian dengan koma ( , ).
                                 </div>
                             </div>
@@ -93,6 +100,9 @@
                                 <label for="jabatan">Jabatan</label>
                                 <select name="jabatan" id="jabatan" class="form-control">
                                     <option value="">- Pilih Jabatan Fungsional -</option>
+                                    <option value="Profesor" <?=set_select('jabatan', 'Profesor')?>>Profesor</option>
+                                    <option value="Lektor Kepala" <?=set_select('jabatan', 'Lektor Kepala')?>>Lektor
+                                        Kepala</option>
                                     <option value="Lektor" <?=set_select('jabatan', 'Lektor')?>>Lektor</option>
                                     <option value="Asisten Ahli" <?=set_select('jabatan', 'Asisten Ahli')?>>Asisten Ahli
                                     </option>

@@ -38,6 +38,7 @@
                             <th>NIM</th>
                             <th>Nama</th>
                             <th>Program Studi</th>
+                            <th>Konsentrasi</th>
                             <th>Kontak</th>
                             <th style="width: 120px;" class="text-center">Aksi</th>
                         </tr>
@@ -51,6 +52,7 @@
                             </td>
                             <td><?=$m['nama'];?></td>
                             <td><?=$m['prodi'];?></td>
+                            <td><?=$m['konsentrasi'];?></td>
                             <td><?=$m['kontak'];?></td>
                             <td class="text-center">
                                 <a href="<?=base_url('admin/mahasiswa/detail/' . $m['id_mahasiswa']);?>"

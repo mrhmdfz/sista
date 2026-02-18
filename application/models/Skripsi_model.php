@@ -49,4 +49,13 @@ class Skripsi_model extends CI_Model
         return $this->db->get()->result_array();
     }
 
+    public function getAllJoinMahasiswaByProdi($prodi)
+    {
+        $this->db->select('tbl_skripsi.*, tbl_mahasiswa.nama, tbl_mahasiswa.nim, tbl_mahasiswa.prodi');
+        $this->db->from('tbl_skripsi');
+        $this->db->join('tbl_mahasiswa', 'tbl_mahasiswa.id_user = tbl_skripsi.id_mahasiswa');
+        $this->db->where('tbl_mahasiswa.prodi', $prodi);
+        return $this->db->get()->result_array();
+    }
+
 }

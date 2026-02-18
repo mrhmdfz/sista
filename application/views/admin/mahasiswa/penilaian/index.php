@@ -27,30 +27,38 @@
 
             <?php if (empty($nilai)): ?>
             <div class="alert alert-info">
-                <i class="bi bi-info-circle"></i> Belum ada hasil penilaian dari dosen.
+                <i class="bi bi-info-circle"></i> Belum ada hasil penilaian dari dosen atau kamu masih proses revisi.
             </div>
             <?php else: ?>
 
             <?php 
-          $grouped = [];
-          foreach ($nilai as $n) {
-            $grouped[$n['nama_tipe']][] = $n;
-          }
-        ?>
-
+                $grouped = [];
+                foreach ($nilai as $n) {
+                    $grouped[$n['nama_tipe']][] = $n;
+                }
+            ?>
             <?php foreach ($grouped as $tipe => $list): ?>
             <div class="mb-4">
-                <h5 class="mb-3 fw-bold text-primary">
-                    <i class="bi bi-journal-check"></i> Seminar <?= ucfirst($tipe); ?>
-                </h5>
-
+                <div class="mb-2 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold text-primary">
+                        <i class="bi bi-journal-check"></i> Seminar <?= ucfirst($tipe); ?>
+                    </h5>
+                    <!-- Tombol cetak PDF per tipe -->
+                    <?php 
+                        // Ambil id_tipe dari salah satu nilai di list
+                        $tipe_id = $list[0]['id_tipe']; 
+                    ?>
+                    <a target="_blank" href="<?= base_url('mahasiswa/penilaian/export_pdf/'.$tipe_id); ?>" class="mb-3 btn btn-sm btn-primary">
+                        <i class="bi bi-printer"></i> Cetak PDF
+                    </a>
+                </div>
                 <div class="row g-3">
                     <?php 
-              $sumTotal = 0; $count = 0;
-              foreach ($list as $n): 
-                $sumTotal += $n['total_nilai'];
-                $count++;
-            ?>
+                    $sumTotal = 0; $count = 0;
+                    foreach ($list as $n): 
+                        $sumTotal += $n['total_nilai'];
+                        $count++;
+                    ?>
                     <div class="col-lg-6 col-md-12">
                         <div class="border shadow-sm card border-light">
                             <div class="card-body">
@@ -86,6 +94,16 @@
                                         </tbody>
                                     </table>
                                 </div>
+                                <?php if (!empty($n['catatan'])): ?>
+                                <div class="mt-3 alert alert-info">
+                                    <strong>Masukan dari <?= $n['nama_dosen']; ?>:</strong><br>
+                                    <?= nl2br(htmlspecialchars($n['catatan'])); ?>
+                                </div>
+                                <?php else: ?>
+                                <div class="mt-3 alert alert-secondary">
+                                    <em>Tidak ada masukan dari <?= $n['nama_dosen']; ?>.</em>
+                                </div>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>

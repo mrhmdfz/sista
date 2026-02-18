@@ -6,10 +6,11 @@ class Mahasiswa extends CI_Controller
     public function __construct()
     {
         parent::__construct();
-        $this->load->model('Mahasiswa_model');
         $this->load->model('Prodi_model');
         $this->load->model('Users_model');
         $this->load->model('Judul_model');
+        $this->load->model('Mahasiswa_model');
+        $this->load->model('Konsentrasi_model');
         if ($this->session->userdata('logged_in') != true) {
             $this->session->set_flashdata('danger', 'Silahkan login terlebih dahulu!');
             redirect('auth/login');
@@ -22,15 +23,30 @@ class Mahasiswa extends CI_Controller
     public function index()
     {
         $data = Config('Mahasiswa');
-        $data['mahasiswa'] = $this->Mahasiswa_model->getAll();
+        $id_user = $this->session->userdata('id');
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+        if (!empty($admin['prodi'])) {
+            // Filter mahasiswa berdasarkan prodi admin
+            $data['mahasiswa'] = $this->Mahasiswa_model->getByProdi($admin['prodi']);
+        } else {
+            // Superadmin bisa lihat semua
+            $data['mahasiswa'] = $this->Mahasiswa_model->getAll();
+        }
         $this->template->load('admin/layout/template', 'admin/data/mahasiswa/list', $data);
     }
 
     public function add()
     {
         $data = Config('Data Mahasiswa');
-        $data['prodi'] = $this->Prodi_model->getAll();
-
+        $id_user = $this->session->userdata('id');
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+        if (!empty($admin['prodi'])) {
+            $data['prodi'] = $this->Prodi_model->getByNama($admin['prodi']);
+            $data['konsentrasi'] = $this->Konsentrasi_model->getByProdi($admin['prodi']);
+        } else {
+            $data['prodi'] = $this->Prodi_model->getAll();
+            $data['konsentrasi'] = $this->Konsentrasi_model->getAll();
+        }
         $this->form_validation->set_rules('nama', 'Nama Lengkap', 'required|trim');
         $this->form_validation->set_rules('nim', 'NIM', 'required|trim|is_unique[tbl_mahasiswa.nim]', [
             'is_unique' => 'NIM sudah terdaftar!'
@@ -66,17 +82,6 @@ class Mahasiswa extends CI_Controller
             ];
             $this->Users_model->insert($user_data);
             $id_user = $this->db->insert_id();
-
-            // Simpan data judul
-            // $judul_data = [
-            //     'id_mahasiswa'=> $id_user,
-            //     'judul'       => null,
-            //     'prodi'       => $this->input->post('prodi'),
-            //     'konsentrasi' => $this->input->post('konsentrasi'),
-            //     'status'      => "Belum Diajukan",
-            //     'created_at'  => date('Y-m-d H:i:s'),
-            // ];
-            // $this->Judul_model->insert($judul_data);
             
             // Simpan data mahasiswa
             $mhs_data = [
@@ -91,9 +96,7 @@ class Mahasiswa extends CI_Controller
                 'alamat'        => $this->input->post('alamat'),
                 'kontak'        => $this->input->post('kontak')
             ];
-
             $this->Mahasiswa_model->insert($mhs_data);
-
             $this->session->set_flashdata('success', 'Data mahasiswa dan akun login berhasil ditambahkan!');
             redirect('admin/mahasiswa');
         }
@@ -115,7 +118,15 @@ class Mahasiswa extends CI_Controller
         $data = Config('Edit Mahasiswa');
         $data['mahasiswa'] = $this->Mahasiswa_model->getById($id);
         $data['users'] = $this->Users_model->getAll();
-        $data['prodi'] = $this->Prodi_model->getAll();
+        $id_user = $this->session->userdata('id');
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+        if (!empty($admin['prodi'])) {
+            $data['prodi'] = $this->Prodi_model->getByNama($admin['prodi']);
+            $data['konsentrasi'] = $this->Konsentrasi_model->getByProdi($admin['prodi']);
+        } else {
+            $data['prodi'] = $this->Prodi_model->getAll();
+            $data['konsentrasi'] = $this->Konsentrasi_model->getAll();
+        }
         $this->template->load('admin/layout/template', 'admin/data/mahasiswa/edit', $data);
     }
 

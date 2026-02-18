@@ -21,7 +21,21 @@ class Pilihpembimbing extends CI_Controller
     {
         $data = Config('Pilih Pembimbing');
         $id_user = $this->session->userdata('id');
-
+        $mahasiswa = $this->Mahasiswa_model->getByUserId($id_user);
+        if (!$mahasiswa) {
+            $this->session->set_flashdata('danger', 'Data mahasiswa tidak ditemukan.');
+            redirect('mahasiswa/dashboard');
+            return;
+        }
+        // Cek status pengajuan TA
+        $this->load->model('Pengajuan_model');
+        $pengajuan = $this->Pengajuan_model->getByMahasiswa($mahasiswa['id_user']);
+        // Cek status pengajuan sudah disetujui belum
+        if (!$pengajuan || $pengajuan['status_pengajuan'] != 'Disetujui') {
+            $this->session->set_flashdata('danger', 'Pastikan berkas pengajuan telah lengkap dan diverifikasi admin.');
+            redirect('mahasiswa/pengajuan');
+            return;
+        }
         $mahasiswa = $this->Mahasiswa_model->getByUserId($id_user);
         $data['mahasiswa'] = $mahasiswa;
         $prodi = $mahasiswa['prodi'];
@@ -87,8 +101,7 @@ class Pilihpembimbing extends CI_Controller
         ];
         $this->Pembimbing_model->insert($data);
 
-        // kurangi kuota dosen
-        // $this->Kuota_model->kurangiKuota($id_dosen);
+        $this->Kuota_model->kurangiKuota($id_dosen);
 
         $this->session->set_flashdata('success', "Pembimbing $tipe berhasil dipilih! Menunggu persetujuan dosen.");
         redirect('mahasiswa/pilihpembimbing');

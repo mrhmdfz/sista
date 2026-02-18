@@ -23,7 +23,16 @@ class Bimbingan extends CI_Controller
     public function index()
     {
         $data = Config('Bimbingan');
-        $data['bimbingan'] = $this->Bimbingan_model->getAllSummary(); 
+        $id_user = $this->session->userdata('id');
+        $user = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+        // Cek apakah admin punya prodi
+        if (!empty($user['prodi'])) {
+            // Admin Prodi: hanya lihat data mahasiswa dari prodi-nya
+            $data['bimbingan'] = $this->Bimbingan_model->getAllSummaryByProdi($user['prodi']);
+        } else {
+            // Superadmin: lihat semua
+            $data['bimbingan'] = $this->Bimbingan_model->getAllSummary();
+        }
         $this->template->load('admin/layout/template', 'admin/data/bimbingan/index', $data);
     }
     

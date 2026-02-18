@@ -43,11 +43,19 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="deskripsi">Deskripsi</label>
-                                <textarea class="form-control" id="deskripsi" name="deskripsi" rows="3"
-                                    placeholder="Masukkan deskripsi"><?=set_value('deskripsi')?></textarea>
+                                <label for="ketua_prodi">Nama Ketua Program Studi</label>
+                                <input type="text" class="form-control" id="ketua_prodi" name="ketua_prodi"
+                                    placeholder="Masukkan nama ketua prodi" value="<?=set_value('ketua_prodi')?>">
                                 <div class="text-danger">
-                                    <?=form_error('deskripsi');?>
+                                    <?=form_error('ketua_prodi');?>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="nidn_ketua_prodi">NIDN Ketua Program Studi</label>
+                                <input type="text" class="form-control" id="nidn_ketua_prodi" name="nidn_ketua_prodi"
+                                    placeholder="Masukkan nidn ketua prodi" value="<?=set_value('nidn_ketua_prodi')?>">
+                                <div class="text-danger">
+                                    <?=form_error('nidn_ketua_prodi');?>
                                 </div>
                             </div>
                             <div class="col-12 d-flex justify-content-end">

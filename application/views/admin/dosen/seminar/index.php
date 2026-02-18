@@ -13,7 +13,9 @@
                 <option value="">Semua Tipe</option>
                 <option value="proposal" <?= $filter == 'proposal' ? 'selected' : '' ?>>Seminar Proposal
                 </option>
-                <option value="komprehensif" <?= $filter == 'komprehensif' ? 'selected' : '' ?>>Seminar
+                <option value="hasil" <?= $filter == 'hasil' ? 'selected' : '' ?>>Seminar Hasil
+                </option>
+                <option value="komprehensif" <?= $filter == 'komprehensif' ? 'selected' : '' ?>>Ujian
                     Komprehensif
                 </option>
             </select>

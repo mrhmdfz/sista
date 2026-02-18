@@ -86,7 +86,7 @@ class Pembimbing_model extends CI_Model
 
     public function getApprovedPembimbingByMahasiswa($id_user)
     {
-        return $this->db->select('tbl_pembimbing.*, tbl_dosen.nama, tbl_dosen.bidang_keahlian, tbl_dosen.tipe_pembimbing')
+        return $this->db->select('tbl_pembimbing.*, tbl_dosen.nama, tbl_dosen.nidn,  tbl_dosen.bidang_keahlian, tbl_dosen.tipe_pembimbing')
             ->from('tbl_pembimbing')
             ->join('tbl_dosen', 'tbl_pembimbing.id_dosen = tbl_dosen.id_dosen')
             ->where('tbl_pembimbing.id_mahasiswa', $id_user)
@@ -150,7 +150,7 @@ class Pembimbing_model extends CI_Model
     public function countByDosen($id_dosen)
     {
         $this->db->where('id_dosen', $id_dosen);
-        $this->db->where('status', 'Disetujui');
+        $this->db->where_in('status', ['Pending', 'Disetujui']);
         return $this->db->count_all_results($this->your_table);
     }
 
@@ -201,25 +201,38 @@ class Pembimbing_model extends CI_Model
 
     public function getPembimbingDisetujui()
     {
-        $query = $this->db->query("
-            SELECT 
-                m.id_user,
-                m.nim,
-                m.nama AS nama_mahasiswa,
-                MAX(CASE WHEN p.tipe = 'utama' THEN d.nama END) AS pembimbing_utama,
-                MAX(CASE WHEN p.tipe = 'pendamping' THEN d.nama END) AS pembimbing_pendamping
-            FROM tbl_pembimbing p
-            JOIN tbl_mahasiswa m ON m.id_user = p.id_mahasiswa
-            JOIN tbl_dosen d ON d.id_dosen = p.id_dosen
-            WHERE p.status = 'Disetujui'
-            GROUP BY m.id_user, m.nim, m.nama
-            ORDER BY m.nama ASC
+        $id_user = $this->session->userdata('id');
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+        $prodi_admin = $admin['prodi']; // bisa NULL kalau superadmin
+
+        $this->db->select("
+            m.id_user,
+            m.nim,
+            m.nama AS nama_mahasiswa,
+            MAX(CASE WHEN p.tipe = 'utama' THEN d.nama END) AS pembimbing_utama,
+            MAX(CASE WHEN p.tipe = 'pendamping' THEN d.nama END) AS pembimbing_pendamping
         ");
-        return $query->result_array();
+        $this->db->from('tbl_pembimbing p');
+        $this->db->join('tbl_mahasiswa m', 'm.id_user = p.id_mahasiswa');
+        $this->db->join('tbl_dosen d', 'd.id_dosen = p.id_dosen');
+        $this->db->where('p.status', 'Disetujui');
+
+        // Filter hanya kalau admin punya prodi
+        if (!empty($prodi_admin)) {
+            $this->db->where('m.prodi', $prodi_admin);
+        }
+
+        $this->db->group_by(['m.id_user', 'm.nim', 'm.nama']);
+        $this->db->order_by('m.nama', 'ASC');
+        
+        return $this->db->get()->result_array();
     }
     
     public function getDetailPembimbingMahasiswa($id_user)
     {
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $this->session->userdata('id')])->row_array();
+        $prodi_admin = $admin['prodi'];
+
         $this->db->select('
             m.id_mahasiswa, m.id_user, m.nim, m.nama AS nama_mahasiswa, 
             m.prodi, m.konsentrasi, m.kontak, m.alamat,
@@ -232,7 +245,14 @@ class Pembimbing_model extends CI_Model
         $this->db->join('tbl_dosen d1', 'd1.id_dosen = p1.id_dosen', 'left');
         $this->db->join('tbl_dosen d2', 'd2.id_dosen = p2.id_dosen', 'left');
         $this->db->where('m.id_user', $id_user);
+
+        // Filter keamanan per-prodi
+        if (!empty($prodi_admin)) {
+            $this->db->where('m.prodi', $prodi_admin);
+        }
+
         return $this->db->get()->row_array();
     }
+
 
 }

@@ -31,7 +31,16 @@ class Dosen extends CI_Controller
     public function add()
     {
         $data = Config('Data Dosen');
-        $data['prodi'] = $this->Prodi_model->getAll();
+        $id_user = $this->session->userdata('id');
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+
+        if (!empty($admin['prodi'])) {
+            // Kalau admin punya prodi, cuma ambil 1 prodi itu aja
+            $data['prodi'] = $this->Prodi_model->getByNama($admin['prodi']);
+        } else {
+            // Kalau superadmin, ambil semua
+            $data['prodi'] = $this->Prodi_model->getAll();
+        }
         $data['data_bidang'] = $this->Bidang_model->getAll();
 
         // Validasi form input
@@ -58,7 +67,6 @@ class Dosen extends CI_Controller
             $password_plain = $this->input->post('password');
             $password_hash = password_hash($password_plain, PASSWORD_DEFAULT);
             $fullname = $this->input->post('nama');
-
             // Insert ke tabel users
             $user_data = [
                 'fullname'   => $fullname,

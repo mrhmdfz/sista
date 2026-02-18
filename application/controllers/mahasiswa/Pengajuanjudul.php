@@ -6,6 +6,7 @@ class Pengajuanjudul extends CI_Controller
     public function __construct()
     {
         parent::__construct();
+        $this->load->model('Dosen_model');
         $this->load->model('Mahasiswa_model');
         $this->load->model('Pembimbing_model');
         $this->load->model('Judul_model');
@@ -107,6 +108,63 @@ class Pengajuanjudul extends CI_Controller
             $this->session->set_flashdata('danger', 'Gagal mengajukan judul, coba lagi.');
             redirect('mahasiswa/pengajuanjudul');
         }
+    }
+    
+    public function acc_judul_pdf($id_judul)
+    {
+        $this->load->library('Dompdf_gen');
+        $data['judul'] = $this->Judul_model->getById($id_judul);
+        $id_mahasiswa = $data['judul']['id_mahasiswa'];
+        $mahasiswa = $this->Mahasiswa_model->getByUserId($id_mahasiswa);
+        if (!$mahasiswa) {
+            $this->session->set_flashdata('danger', 'Data mahasiswa tidak ditemukan.');
+            redirect('mahasiswa/pengajuanjudul');
+            return;
+        }
+
+        // Ambil judul yang disetujui
+        $judul = $this->db->get_where('tbl_judul', [
+            'id_mahasiswa' => $id_mahasiswa,
+            'status'       => 'Diterima'
+        ])->row();
+        if (!$judul) {
+            $this->session->set_flashdata('danger', 'Mahasiswa ini belum memiliki judul yang diterima.');
+            redirect('mahasiswa/pengajuanjudul');
+            return;
+        }
+
+        $pembimbing = $this->Pembimbing_model->getApprovedPembimbingByMahasiswa($id_mahasiswa);
+        $kaprodi = get_kaprodi_from_mahasiswa($mahasiswa['id_mahasiswa']);
+        
+        $logo_file = FCPATH . 'assets/img/default.png';
+        $logo_base64 = '';
+        if (file_exists($logo_file) && is_readable($logo_file)) {
+            $contents = @file_get_contents($logo_file);
+            if ($contents !== false) {
+                $logo_base64 = base64_encode($contents);
+            }
+        }
+
+        // Data untuk view PDF
+        $data = [
+            'mahasiswa'   => $mahasiswa,
+            'judul'       => $judul,
+            'kaprodi'     => $kaprodi,
+            'pembimbing'  => $pembimbing,
+            'logo_base64' => $logo_base64,
+            'tanggal'     => date('d-m-Y'),
+        ];
+
+        // Load view PDF
+        
+        $html = $this->load->view('admin/mahasiswa/pengajuanjudul/cetak_pdf', $data, true);
+
+        // Generate PDF
+        $dompdf = new Dompdf\Dompdf();
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+        $dompdf->stream('ACC_Judul_' . $mahasiswa['nim'] . '.pdf', ['Attachment' => 0]);
     }
 
 }

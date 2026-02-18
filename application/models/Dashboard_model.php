@@ -13,4 +13,9 @@ class Dashboard_model extends CI_Model
         return $this->db->count_all($table);
     }
     
+    public function countFiltered($table, $where)
+    {
+        return $this->db->where($where)->from($table)->count_all_results();
+    }
+
 }

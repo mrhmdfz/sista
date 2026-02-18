@@ -53,14 +53,24 @@
                             <div class="form-group">
                                 <label for="role">Role</label>
                                 <select name="role" id="role" class="form-control">
-                                    <option value="" selected disabled>- Pilih Role -</option>
                                     <option value="1">Admin</option>
-                                    <option value="2">Dosen</option>
-                                    <option value="3">Mahasiswa</option>
                                 </select>
                                 <div class="text-danger">
                                     <?=form_error('role');?>
                                 </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="prodi">Program Studi</label>
+                                <select name="prodi" id="prodi" class="form-control">
+                                    <option value="" disabled selected>- Pilih Program Studi -</option>
+                                    <option value="">Tidak ada prodi</option>
+                                    <?php foreach ($prodi as $p): ?>
+                                    <option value="<?=$p['nama_prodi']?>" <?=set_select('prodi', $p['nama_prodi'])?>>
+                                        <?=$p['kode_prodi']?> - <?=$p['nama_prodi']?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <div class="text-danger"><?=form_error('prodi');?></div>
                             </div>
                             <div class="form-group">
                                 <label for="status">Status</label>
@@ -72,9 +82,11 @@
                                 <div class="text-danger">
                                     <?=form_error('status');?>
                                 </div>
+                            </div>
                             <div class="form-group">
                                 <label for="photo">Upload Foto Profil</label>
-                                <input accept=".jpg,.png,.jpeg" type="file" class="form-control" id="photo" name="photo">
+                                <input accept=".jpg,.png,.jpeg" type="file" class="form-control" id="photo"
+                                    name="photo">
                                 <div class="text-danger">
                                     <?=form_error('photo');?>
                                 </div>

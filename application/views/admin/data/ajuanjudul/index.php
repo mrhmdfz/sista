@@ -13,7 +13,7 @@
                         <th>Judul</th>
                         <th>Prodi</th>
                         <th>Status Pembimbing</th>
-                        <th>Status Admin</th>
+                        <th>Status</th>
                         <th width="20%">Aksi</th>
                     </tr>
                 </thead>
@@ -115,14 +115,19 @@
                             <?php endif; ?>
 
                             <!-- Tombol tambahan admin -->
-                            <div class="mt-2 d-flex justify-content-center">
-                                <button class="btn btn-sm btn-warning text-white" data-bs-toggle="modal"
+                            <div class="mt-2 d-flex justify-content-center gap-2">
+                                <button class="text-white btn btn-sm btn-warning" data-bs-toggle="modal"
                                     data-bs-target="#editJudul<?= $p['id_judul']; ?>" title="Ubah Judul">
                                     <i class="bi bi-pencil-square"></i>
                                 </button>
-
+                                <?php if ($p['acc_admin'] == 'Diterima'): ?>
+                                <a href="<?= base_url('admin/ajuanjudul/acc_judul_pdf/'.$p['id_judul']); ?>"
+                                    target="_blank" class="btn btn-sm btn-outline-success" title="Cetak PDF">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </a>
+                                <?php endif; ?>
                                 <a href="<?= base_url('admin/ajuanjudul/detail/'.$p['id_judul']); ?>"
-                                    class="btn btn-sm btn-outline-primary mx-2" title="Lihat Detail">
+                                    class="btn btn-sm btn-outline-primary" title="Lihat Detail">
                                     <i class="bi bi-eye"></i>
                                 </a>
 
@@ -154,8 +159,8 @@
 <div class="modal fade" id="editJudul<?= $p['id_judul']; ?>" tabindex="-1" aria-labelledby="editJudulLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow">
-            <div class="modal-header bg-warning text-white">
+        <div class="border-0 shadow modal-content">
+            <div class="text-white modal-header bg-warning">
                 <h5 class="modal-title" id="editJudulLabel"><i class="bi bi-pencil-square"></i> Ubah Judul Skripsi</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
@@ -174,7 +179,7 @@
                 </div>
                 <div class="modal-footer bg-light">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-warning text-white">
+                    <button type="submit" class="text-white btn btn-warning">
                         <i class="bi bi-save"></i> Simpan Perubahan
                     </button>
                 </div>

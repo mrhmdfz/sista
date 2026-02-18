@@ -66,7 +66,7 @@
                                 <tr>
                                     <th>Pembimbing Utama</th>
                                     <th>Pembimbing Pendamping</th>
-                                    <th>Admin / Kaprodi</th>
+                                    <th>Kaprodi</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -79,7 +79,8 @@
                                         </span>
                                     </td>
                                     <td>
-                                        <span class="badge bg-<?= 
+                                        <span
+                                            class="badge bg-<?= 
                                             ($judul['acc_pendamping'] == 'Diterima') ? 'success' :
                                             (($judul['acc_pendamping'] == 'Ditolak') ? 'danger' : 'warning text-dark'); ?>">
                                             <?= $judul['acc_pendamping'] ?? 'Pending'; ?>
@@ -96,7 +97,7 @@
                             </tbody>
                         </table>
                     </div>
-
+                    <hr>
                     <!-- Tombol Aksi -->
                     <?php
                         $semua_dosen_setuju = (
@@ -115,38 +116,66 @@
                     ?>
 
                     <?php if ($ada_yang_tolak): ?>
-                        <div class="mt-4 text-center alert alert-danger">
-                            <i class="bi bi-x-circle"></i> Salah satu pihak menolak judul ini.
-                        </div>
+                    <div class="mt-4 text-center alert alert-danger">
+                        <i class="bi bi-x-circle"></i> Salah satu pihak menolak judul ini.
+                    </div>
 
                     <?php elseif ($semua_dosen_setuju && $belum_diproses_admin): ?>
-                        <div class="mt-4 text-center">
-                            <a href="<?= base_url('admin/ajuanjudul/diterima/'.$judul['id_judul']); ?>" class="btn btn-success">
-                                <i class="bi bi-check-circle"></i> Setujui
-                            </a>
-                            <a href="<?= base_url('admin/ajuanjudul/ditolak/'.$judul['id_judul']); ?>" class="btn btn-danger">
-                                <i class="bi bi-x-circle"></i> Tolak
-                            </a>
-                        </div>
+                    <div class="mt-4 text-center">
+                        <a href="<?= base_url('admin/ajuanjudul/diterima/'.$judul['id_judul']); ?>"
+                            class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Setujui
+                        </a>
+                        <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                            data-bs-target="#modalTolak">
+                            <i class="bi bi-x-circle"></i> Tolak
+                        </button>
+                    </div>
 
                     <?php elseif ($judul['acc_admin'] == 'Diterima'): ?>
-                        <div class="mt-4 text-center alert alert-success">
-                            <i class="bi bi-check2-circle"></i> Judul ini telah disetujui oleh Admin / Kaprodi.
-                        </div>
+                    <div class="mt-4 text-center alert alert-success">
+                        <i class="bi bi-check2-circle"></i> Judul ini telah disetujui oleh Kaprodi.
+                    </div>
 
                     <?php elseif ($judul['acc_admin'] == 'Ditolak'): ?>
-                        <div class="mt-4 text-center alert alert-danger">
-                            <i class="bi bi-x-octagon"></i> Judul ini telah ditolak oleh Admin / Kaprodi.
-                        </div>
+                    <div class="mt-4 text-center alert alert-danger">
+                        <i class="bi bi-x-octagon"></i> Judul ini telah ditolak oleh Kaprodi.
+                    </div>
 
                     <?php else: ?>
-                        <div class="mt-4 text-center alert alert-warning">
-                            <i class="bi bi-hourglass-split"></i> Menunggu hasil persetujuan pembimbing.
-                        </div>
+                    <div class="mt-4 text-center alert alert-warning">
+                        <i class="bi bi-hourglass-split"></i> Menunggu hasil persetujuan pembimbing.
+                    </div>
                     <?php endif; ?>
 
                 </div>
             </div>
         </div>
     </section>
+</div>
+
+<!-- Modal Tolak -->
+<div class="modal fade" id="modalTolak" tabindex="-1" aria-labelledby="modalTolakLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form action="<?= base_url('admin/ajuanjudul/ditolak/'.$judul['id_judul']); ?>" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTolakLabel">Tolak Judul Skripsi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="id_judul" value="<?= $judul['id_judul']; ?>">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Alasan Penolakan / Komentar</label>
+                        <textarea name="komentar" class="form-control" rows="3"
+                            placeholder="Tuliskan alasan penolakan atau catatan..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-x-circle"></i> Kirim Penolakan</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>

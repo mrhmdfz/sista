@@ -36,4 +36,17 @@ class Prodi_model extends CI_Model
         return $this->db->get_where($this->your_table, [$this->your_table_id => $id])->row_array();
     }
     
+    public function getByNama($nama_prodi)
+    {
+        return $this->db->get_where('tbl_prodi', ['nama_prodi' => $nama_prodi])->result_array();
+    }
+
+    public function getNamaById($id)
+    {
+        $this->db->select('nama_prodi');
+        $this->db->from($this->your_table);
+        $this->db->where($this->your_table_id, $id);
+        $query = $this->db->get();
+        return $query->row_array();
+    }
 }

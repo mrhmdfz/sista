@@ -28,8 +28,23 @@ class Dosen_model extends CI_Model
 
     public function getAll()
     {
-        return $this->db->get($this->your_table)->result_array();
+        // Ambil admin yang sedang login
+        $id_user = $this->session->userdata('id');
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+
+        $this->db->select('tbl_dosen.*, tbl_users.photo');
+        $this->db->from('tbl_dosen');
+        $this->db->join('tbl_users', 'tbl_users.id_user = tbl_dosen.id_user', 'left');
+
+        // Kalau admin punya prodi, filter dosen dari prodi itu saja
+        if (!empty($admin['prodi'])) {
+            $this->db->where('tbl_dosen.prodi', $admin['prodi']);
+        }
+
+        $this->db->order_by('tbl_dosen.nama', 'ASC');
+        return $this->db->get()->result_array();
     }
+
 
     public function get_nama_by_id($id_user)
     {
@@ -38,16 +53,24 @@ class Dosen_model extends CI_Model
             ->get('tbl_dosen')
             ->row('nama');
     }
-    
+
     public function getById($id)
     {
+        $admin = $this->db->get_where('tbl_users', ['id_user' => $this->session->userdata('id')])->row_array();
+
         $this->db->select('tbl_dosen.*, tbl_users.photo');
-        $this->db->from($this->your_table);
+        $this->db->from('tbl_dosen');
         $this->db->join('tbl_users', 'tbl_users.id_user = tbl_dosen.id_user', 'left');
         $this->db->where('tbl_dosen.id_dosen', $id);
+
+        // Jika admin punya prodi, batasi ke dosen prodi itu saja
+        if (!empty($admin['prodi'])) {
+            $this->db->where('tbl_dosen.prodi', $admin['prodi']);
+        }
+
         return $this->db->get()->row_array();
     }
-
+    
     public function getByUserId($id_user)
     {
         return $this->db->get_where($this->your_table, ['id_user' => $id_user])->row_array();
@@ -89,5 +112,8 @@ class Dosen_model extends CI_Model
         return $this->db->get()->result_array();
     }
 
-
+    public function getAllByProdi($prodi)
+    {
+        return $this->db->get_where('tbl_dosen', ['prodi' => $prodi])->result_array();
+    }
 }

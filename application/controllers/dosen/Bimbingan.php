@@ -40,7 +40,12 @@ class Bimbingan extends CI_Controller
         $dosen = $this->Dosen_model->getByUserId($id_user);
 
         // ambil data mahasiswa berdasarkan id_user
-        $data['mahasiswa'] = $this->Mahasiswa_model->getByUserId($id_mahasiswa);
+        $this->db->select('m.*, u.photo');
+        $this->db->from('tbl_mahasiswa m');
+        $this->db->join('tbl_users u', 'u.id_user = m.id_user', 'left');
+        $this->db->where('m.id_user', $id_mahasiswa);
+        $data['mahasiswa'] = $this->db->get()->row_array();
+        // $data['mahasiswa'] = $this->Mahasiswa_model->getByUserId($id_mahasiswa);
 
         // ambil seluruh chat
         $data['chat'] = $this->Bimbingan_model->get_chat($id_mahasiswa, $dosen['id_dosen']);

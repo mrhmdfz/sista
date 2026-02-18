@@ -31,9 +31,8 @@
             <form action="<?= base_url('dosen/penilaian/simpan'); ?>" method="post">
                 <input type="hidden" name="id_mahasiswa" value="<?= $mahasiswa['id_mahasiswa']; ?>">
                 <input type="hidden" name="id_tipe" value="<?= $tipe['id_tipe']; ?>">
-
                 <div class="table-responsive">
-                    <table class="table table-bordered align-middle">
+                    <table class="table align-middle table-bordered">
                         <thead class="table-light">
                             <tr>
                                 <th>No</th>
@@ -44,16 +43,16 @@
                         </thead>
                         <tbody>
                             <?php $no=1; foreach ($aspek as $a): 
-                $nilai = 0;
-                if (!empty($detail)) {
-                    foreach ($detail as $d) {
-                        if ($d['id_aspek'] == $a['id_aspek']) {
-                            $nilai = $d['nilai'];
-                            break;
-                        }
-                    }
-                }
-              ?>
+                                $nilai = 0;
+                                if (!empty($detail)) {
+                                    foreach ($detail as $d) {
+                                        if ($d['id_aspek'] == $a['id_aspek']) {
+                                            $nilai = $d['nilai'];
+                                            break;
+                                        }
+                                    }
+                                }
+                            ?>
                             <tr>
                                 <td><?= $no++; ?></td>
                                 <td><?= $a['nama_aspek']; ?></td>
@@ -70,7 +69,13 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="text-end mt-3">
+                <div class="mt-4">
+                    <label for="catatan" class="form-label fw-bold">Masukan / Revisi untuk Mahasiswa:</label>
+                    <textarea name="catatan" id="catatan" class="form-control" rows="4"
+                        placeholder="Tuliskan masukan atau revisi di sini..."><?= htmlspecialchars(trim($catatan ?? '')); ?></textarea>
+                    <small class="text-muted">Masukan ini akan terlihat oleh mahasiswa setelah nilai dibuka oleh admin.</small>
+                </div>
+                <div class="mt-3 text-end">
                     <button type="submit" class="btn btn-primary">
                         <i class="bi bi-save"></i> Simpan Nilai
                     </button>

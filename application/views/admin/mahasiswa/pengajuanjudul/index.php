@@ -1,10 +1,10 @@
 <div class="page-content">
-    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+    <div class="flex-wrap mb-4 d-flex justify-content-between align-items-center">
         <div>
-            <h4 class="fw-bold text-primary mb-1">
+            <h4 class="mb-1 fw-bold text-primary">
                 <i class="bi bi-journal-text"></i></i> Pengajuan Judul Skripsi
             </h4>
-            <p class="text-muted small mb-0">Silahkan ajukan judul skripsi sesuai dengan konsentrasi kamu.</p>
+            <p class="mb-0 text-muted small">Silahkan ajukan judul skripsi sesuai dengan konsentrasi kamu.</p>
         </div>
     </div>
     <section class="row">
@@ -28,7 +28,7 @@
                     </div>
                     <!-- Pembimbing -->
                     <div class="row">
-                        <div class="col-md-6 mb-4">
+                        <div class="mb-4 col-md-6">
                             <div class="border-0 shadow-sm card h-100">
                                 <div class="card-header bg-light">
                                     <h6 class="mb-0 fw-bold text-primary">
@@ -106,24 +106,30 @@
                     ?>
                     <?php if ($semua_acc): ?>
                     <!-- ✅ Semua pihak ACC -->
-                    <div class="card border-0 shadow-sm mb-3">
+                    <div class="mb-3 border-0 shadow-sm card">
                         <div class="card-body border-3">
                             <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center">
                                 <div class="mb-2 mb-sm-0 me-sm-3 text-success">
                                     <i class="bi bi-mortarboard-fill fs-2"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h6 class="fw-bold text-success mb-1">Selamat! Judul Skripsimu Telah Disetujui 🎉
+                                    <h6 class="mb-1 fw-bold text-success">Selamat! Judul Skripsimu Telah Disetujui 🎉
                                     </h6>
-                                    <p class="text-secondary small mb-2">
+                                    <p class="mb-2 text-secondary small">
                                         Semua pembimbing dan kaprodi telah menyetujui judul skripsimu.
                                         Kamu sudah dapat melanjutkan ke tahap <strong>penyusunan proposal dan
                                             pelaksanaan
                                             penelitian</strong>.
                                     </p>
                                     <div
-                                        class="bg-success-subtle text-success fw-semibold px-3 py-2 rounded small text-break">
+                                        class="px-3 py-2 rounded bg-success-subtle text-success fw-semibold small text-break">
                                         <i class="bi bi-journal-text me-1"></i> <?= $last_judul['judul']; ?>
+                                    </div>
+                                    <div class="mt-3">
+                                        <a href="<?= base_url('mahasiswa/pengajuanjudul/acc_judul_pdf/'.$last_judul['id_judul']) ?>"
+                                            target="_blank" class="btn btn-sm btn-success">
+                                            <i class="bi bi-printer-fill"></i> Cetak Surat Persetujuan Judul
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -131,15 +137,15 @@
                     </div>
                     <?php elseif ($masih_proses): ?>
                     <!-- ⏳ Masih dalam proses -->
-                    <div class="card border-0 shadow-sm mb-3">
+                    <div class="mb-3 border-0 shadow-sm card">
                         <div class="card-body border-3">
                             <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center">
                                 <div class="mb-2 mb-sm-0 me-sm-3 text-warning">
                                     <i class="bi bi-hourglass-split fs-2"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h6 class="fw-bold text-warning mb-1">Judul Masih Dalam Proses Persetujuan</h6>
-                                    <p class="text-secondary small mb-0">
+                                    <h6 class="mb-1 fw-bold text-warning">Judul Masih Dalam Proses Persetujuan</h6>
+                                    <p class="mb-0 text-secondary small">
                                         Tunggu keputusan pembimbing dan kaprodi sebelum mengajukan judul baru.
                                     </p>
                                 </div>
@@ -148,28 +154,132 @@
                     </div>
                     <?php elseif ($ada_ditolak): ?>
                     <!-- ❌ Ditolak -->
-                    <div class="card border-0 shadow-sm mb-3">
+                    <div class="mb-3 border-0 shadow-sm card">
                         <div class="card-body border-3">
                             <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center">
                                 <div class="mb-2 mb-sm-0 me-sm-3 text-danger">
                                     <i class="bi bi-x-octagon fs-2"></i>
                                 </div>
                                 <div class="flex-grow-1">
-                                    <h6 class="fw-bold text-danger mb-1">Judul Skripsimu Ditolak</h6>
-                                    <p class="text-secondary small mb-2">
+                                    <h6 class="mb-1 fw-bold text-danger">Judul Skripsimu Ditolak</h6>
+                                    <p class="mb-2 text-secondary small">
                                         Salah satu atau beberapa pihak menolak judulmu. Silakan ajukan judul baru.
                                     </p>
-                                    <a href="<?= base_url('mahasiswa/pengajuanjudul') ?>"
-                                        class="btn btn-sm btn-outline-danger mt-1">
-                                        <i class="bi bi-plus-circle"></i> Ajukan Judul Baru
-                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <hr class="my-2">
+
+                    <section id="komentar_section" class="p-2">
+                        <h6 class="mb-4 fw-bold text-primary">
+                            <i class="bi bi-chat-dots"></i> Komentar & Catatan Pembimbing
+                        </h6>
+
+                        <?php if (!empty($last_judul)): ?>
+                        <div class="mb-4 row g-3">
+
+                            <!-- 🟦 Pembimbing Utama -->
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 border shadow-sm border-primary rounded-4 h-100">
+                                    <div class="mb-2 d-flex align-items-center">
+                                        <div class="text-primary me-2">
+                                            <i class="bi bi-person-badge-fill fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold text-primary small">Pembimbing Utama</h6>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 small text-secondary border-top">
+                                        <?php if (!empty($last_judul['komentar_utama'])): ?>
+                                        <span class="text-danger fw-semibold">
+                                            <?= nl2br(htmlspecialchars($last_judul['komentar_utama'])); ?></span>
+                                        <?php else: ?>
+                                        <span class="fst-italic">Tidak ada komentar dari Pembimbing
+                                            Utama.</span>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 🟩 Pembimbing Pendamping -->
+                            <div class="col-12 col-md-4">
+                                <div class="p-4 border shadow-sm border-success rounded-4 h-100">
+                                    <div class="mb-2 d-flex align-items-center">
+                                        <div class="text-success me-2">
+                                            <i class="bi bi-person-plus-fill fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold text-success small">Pembimbing Pendamping</h6>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 small text-secondary border-top">
+                                        <?php if (!empty($last_judul['komentar_pendamping'])): ?>
+                                        <span class="text-danger fw-semibold">
+                                            <?= nl2br(htmlspecialchars($last_judul['komentar_pendamping'])); ?></span>
+                                        <?php else: ?>
+                                        <span class="fst-italic">Tidak ada komentar dari Pembimbing
+                                            Pendamping.</span>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 🟨 Admin / Kaprodi -->
+                            <div class="col-12 col-md-4">
+                                <div class="p-2 border shadow-sm border-warning rounded-4 h-100">
+                                    <div class="mb-2 d-flex align-items-center">
+                                        <div class="text-warning me-2">
+                                            <i class="bi bi-mortarboard-fill fs-5"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold text-warning small">Kaprodi</h6>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 small text-secondary border-top">
+                                        <?php if (!empty($last_judul['komentar_admin'])): ?>
+                                        <span class="text-danger fw-semibold">
+                                            <?= nl2br(htmlspecialchars($last_judul['komentar_admin'])); ?></span>
+                                        <?php else: ?>
+                                        <span class="fst-italic">Tidak ada komentar dari Kaprodi.</span>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <?php else: ?>
+                        <div class="text-center shadow-sm alert alert-warning">
+                            <i class="bi bi-info-circle"></i> Belum ada pengajuan judul untuk menampilkan komentar.
+                        </div>
+                        <?php endif; ?>
+                    </section>
 
                     <!-- Form baru -->
-                    <form action="<?= base_url('mahasiswa/pengajuanjudul/submit') ?>" method="post" class="mb-4">
+                    <!-- 🎓 AI Judul Generator -->
+                    <div class="mb-4 border-0 shadow-sm card">
+                        <div
+                            class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0"><i class="bi bi-stars"></i> Generator Ide Judul Skripsi (AI)</h6>
+                            <button id="btnGenerate" class="btn btn-light btn-sm">
+                                <i class="bi bi-magic"></i> Cari Ide
+                            </button>
+                        </div>
+                        <div class="card-body" id="generatorResult">
+                            <p class="text-muted small mb-0">
+                                Klik tombol di atas untuk mendapatkan rekomendasi judul skripsi berdasarkan prodi dan
+                                konsentrasi kamu.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- alert untuk referensi judul ai -->
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Catatan:</strong> Judul yang dihasilkan oleh AI bersifat sebagai referensi saja.
+                        Pastikan untuk menyesuaikan dan memverifikasi relevansi judul dengan pembimbing kamu sebelum
+                        mengajukan.
+                    </div>
+                    <form action="<?= base_url('mahasiswa/pengajuanjudul/submit') ?>" method="post">
                         <div class="mb-3">
                             <label for="judul" class="form-label fw-semibold">Judul Skripsi Baru</label>
                             <textarea name="judul" id="judul" class="form-control" rows="3"
@@ -184,7 +294,30 @@
                     </form>
                     <?php else: ?>
                     <!-- 🆕 Belum pernah ajukan -->
-                    <form action="<?= base_url('mahasiswa/pengajuanjudul/submit') ?>" method="post" class="mb-4">
+                    <!-- 🎓 AI Judul Generator -->
+                    <div class="mb-4 border-0 shadow-sm card">
+                        <div
+                            class="card-header bg-gradient-primary text-white d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0"><i class="bi bi-stars"></i> Generator Ide Judul Skripsi (AI)</h6>
+                            <button id="btnGenerate" class="btn btn-light btn-sm">
+                                <i class="bi bi-magic"></i> Cari Ide
+                            </button>
+                        </div>
+                        <div class="card-body" id="generatorResult">
+                            <p class="text-muted small mb-0">
+                                Klik tombol di atas untuk mendapatkan rekomendasi judul skripsi berdasarkan prodi dan
+                                konsentrasi kamu.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- alert untuk referensi judul ai -->
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <strong>Catatan:</strong> Judul yang dihasilkan oleh AI bersifat sebagai referensi saja.
+                        Pastikan untuk menyesuaikan dan memverifikasi relevansi judul dengan pembimbing kamu sebelum
+                        mengajukan.
+                    </div>
+                    <form action="<?= base_url('mahasiswa/pengajuanjudul/submit') ?>" method="post">
                         <div class="mb-3">
                             <label for="judul" class="form-label fw-semibold">Judul Skripsi</label>
                             <textarea name="judul" id="judul" class="form-control" rows="3"
@@ -272,7 +405,7 @@
                                             </div>
 
                                             <div class="px-2 py-1 border shadow-sm rounded-3 text-start bg-light">
-                                                <span class="small text-secondary d-block">Admin</span>
+                                                <span class="small text-secondary d-block">Kaprodi</span>
                                                 <span class="badge rounded-pill bg-<?= 
                                                                     ($r['acc_admin'] == 'Diterima') ? 'success' :
                                                                     (($r['acc_admin'] == 'Ditolak') ? 'danger' : 'warning text-dark')
@@ -305,6 +438,4 @@
                 </section>
             </div>
         </div>
-</div>
-</section>
 </div>

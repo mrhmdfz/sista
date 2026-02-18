@@ -9,6 +9,7 @@ class Users extends CI_Controller
     {
         parent::__construct();
         $this->load->model('Users_model');
+        $this->load->model('Prodi_model');
         if ($this->session->userdata('logged_in') != true) {
             $this->session->set_flashdata('danger', 'Silahkan login terlebih dahulu!');
             redirect('auth/login');
@@ -59,6 +60,7 @@ class Users extends CI_Controller
             redirect('admin/dashboard');
         }
         $data = Config('Data Pengguna');
+        $data['prodi'] = $this->Prodi_model->getAll();
         $this->form_validation->set_rules('fullname', 'Nama Lengkap', 'required|trim');
         $this->form_validation->set_rules('username', 'Username', 'required|trim|is_unique[tbl_users.username]', [
             'is_unique' => 'Username telah ada!',
@@ -75,12 +77,18 @@ class Users extends CI_Controller
             }
             $this->template->load('admin/layout/template', 'admin/data/users/add', $data);
         } else {
+            if ($this->input->post('prodi') == '') {
+                $prodi = null;
+            } else {
+                $prodi = $this->input->post('prodi');
+            }
             $pass = password_hash($this->input->post('password'), PASSWORD_DEFAULT);
             $data = [
                 'fullname' => $this->input->post('fullname'),
                 'username' => $this->input->post('username'),
                 'role' => $this->input->post('role'),
                 'status' => $this->input->post('status'),
+                'prodi' => $prodi,
                 'password' => $pass,
                 'photo' => $this->photo,
             ];
@@ -94,6 +102,7 @@ class Users extends CI_Controller
     {
         $data = Config('Profil');
         $data['users'] = $this->Users_model->getById($id);
+        $data['prodi'] = $this->Prodi_model->getAll();
         $this->template->load('admin/layout/template', 'admin/data/users/detail', $data);
     }
 
@@ -101,6 +110,7 @@ class Users extends CI_Controller
     {
         $data = Config('Data Pengguna');
         $data['users'] = $this->Users_model->getById($id);
+        $data['prodi'] = $this->Prodi_model->getAll();
         $this->template->load('admin/layout/template', 'admin/data/users/edit', $data);
     }
     public function check_username_unique($username)
@@ -123,7 +133,6 @@ class Users extends CI_Controller
         $id = $this->input->post('id_user');
         $this->form_validation->set_rules('fullname', 'Nama Lengkap', 'required|trim');
         $this->form_validation->set_rules('username', 'Username', 'required|callback_check_username_unique');
-        $this->form_validation->set_rules('role', 'Role', 'required|trim');
         $this->form_validation->set_rules('status', 'Status', 'required|trim');
         $this->form_validation->set_rules('photo', 'Foto Profil', 'callback_upload_photo');
         if ($this->form_validation->run() == false) {
@@ -143,23 +152,34 @@ class Users extends CI_Controller
                     if ($this->input->post('photo_lama') == null && $this->photo == null) {
                         $this->photo = null;
                     }
+                    if ($this->input->post('prodi') == '') {
+                        $prodi = null;
+                    } else {
+                        $prodi = $this->input->post('prodi');
+                    }
                     $data = [
                         'fullname' => $this->input->post('fullname'),
                         'username' => $this->input->post('username'),
                         'role' => $this->input->post('role'),
                         'status' => $this->input->post('status'),
+                        'prodi' => $prodi,
                         'password' => $pass,
                         'photo' => $this->photo,
                     ];
                     $this->Users_model->update($data, $id);
-                    $this->session->set_flashdata('success', 'Data pengguna berhasil diubah!');
-                    if($this->session->userdata('id') == $id){
-                        $this->session->set_userdata([
-                            'fullname' => $this->input->post('fullname'),
-                            'photo' => $this->photo,
-                        ]);
+                    if ($this->session->userdata('role') == "1") {
+                        $this->session->set_flashdata('success', 'Data pengguna berhasil diubah!');
+                        if($this->session->userdata('id') == $id){
+                            $this->session->set_userdata([
+                                'fullname' => $this->input->post('fullname'),
+                                'photo' => $this->photo,
+                            ]);
+                        }
+                        redirect('admin/users');
+                    } else {
+                        $this->session->set_flashdata('success', 'Profil berhasil diubah!');
+                        redirect('admin/dashboard');
                     }
-                    redirect('admin/users');
                 } else {
                     $this->session->set_flashdata('danger', 'Password lama kamu salah!');
                     redirect('admin/users/edit/'.$id);
@@ -169,22 +189,33 @@ class Users extends CI_Controller
                     if ($this->input->post('photo_lama') == null && $this->photo == null) {
                         $this->photo = null;
                     }
+                    if ($this->input->post('prodi') == '') {
+                        $prodi = null;
+                    } else {
+                        $prodi = $this->input->post('prodi');
+                    }
                     $data = [
                         'fullname' => $this->input->post('fullname'),
                         'username' => $this->input->post('username'),
                         'role' => $this->input->post('role'),
                         'status' => $this->input->post('status'),
+                        'prodi' => $prodi,
                         'photo' => $this->photo,
                     ];
                     $this->Users_model->update($data, $id);
-                    $this->session->set_flashdata('success', 'Data pengguna berhasil diubah!');
-                    if($this->session->userdata('id') == $id){
-                        $this->session->set_userdata([
-                            'fullname' => $this->input->post('fullname'),
-                            'photo' => $this->photo,
-                        ]);
+                    if ($this->session->userdata('role') == "1") {
+                        $this->session->set_flashdata('success', 'Data pengguna berhasil diubah!');
+                        if($this->session->userdata('id') == $id){
+                            $this->session->set_userdata([
+                                'fullname' => $this->input->post('fullname'),
+                                'photo' => $this->photo,
+                            ]);
+                        }
+                        redirect('admin/users');
+                    } else {
+                        $this->session->set_flashdata('success', 'Profil berhasil diubah!');
+                        redirect('admin/dashboard');
                     }
-                    redirect('admin/users');
             }
         }
     }

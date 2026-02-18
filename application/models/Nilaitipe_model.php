@@ -6,8 +6,11 @@ class Nilaitipe_model extends CI_Model
     private $table = 'tbl_tipe_penilaian';
     private $id = 'id_tipe';
 
-    public function getAll()
+    public function getAll($prodi = null)
     {
+        if ($prodi) {
+            $this->db->where('prodi', $prodi);
+        }
         return $this->db->get($this->table)->result_array();
     }
 
@@ -31,10 +34,10 @@ class Nilaitipe_model extends CI_Model
         return $this->db->delete($this->table, [$this->id => $id]);
     }
 
-    public function getByName($nama)
+    public function getByName($nama, $prodi = null)
     {
         $this->db->like('nama_tipe', ucfirst($nama));
+        if ($prodi) $this->db->where('prodi', $prodi);
         return $this->db->get($this->table)->row_array();
     }
-
 }

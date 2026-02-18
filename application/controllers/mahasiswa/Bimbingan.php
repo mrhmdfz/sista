@@ -18,6 +18,24 @@ class Bimbingan extends CI_Controller
     {
         $data = Config('Bimbingan');
         $id_user = $this->session->userdata('id');
+        $mahasiswa = $this->Mahasiswa_model->getByUserId($id_user);
+        if (!$mahasiswa) {
+            $this->session->set_flashdata('danger', 'Data mahasiswa tidak ditemukan.');
+            redirect('mahasiswa/dashboard');
+            return;
+        }
+        $data['pembimbing'] = $this->Pembimbing_model->getApprovedPembimbingByMahasiswa($mahasiswa['id_user']);
+        $approvedCount = 0;
+        foreach ($data['pembimbing'] as $pb) {
+            if ($pb['status'] == 'Disetujui') {
+                $approvedCount++;
+            }
+        }
+        if ($approvedCount < 2) {
+            $this->session->set_flashdata('danger', 'Lengkapi kedua pembimbing terlebih dahulu!');
+            redirect('mahasiswa/pilihpembimbing');
+        }
+
         $data['mahasiswa'] = $this->Mahasiswa_model->getByUserId($id_user);
         $data['pembimbing'] = $this->Bimbingan_model->get_pembimbing_by_mahasiswa($id_user);
 

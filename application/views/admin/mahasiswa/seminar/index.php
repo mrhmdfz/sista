@@ -13,14 +13,13 @@
     <div class="row g-3 mb-4">
 
         <div class="col-12">
-            <div class="alert alert-primary border-0 shadow-sm rounded-4 d-flex align-items-center p-4 mb-3"
-                style="background: linear-gradient(90deg, #4f8ef7, #82b1ff); color: #fff;">
+            <div class="alert alert-info border-0 shadow-sm rounded-4 d-flex align-items-center p-4 mb-3">
                 <div class="">
-                    <i class="bi bi-megaphone fs-2 me-3"></i>
+                    <i class="bi bi-megaphone fs-2 me-3 text-dark"></i>
                 </div>
                 <div>
-                    <h5 class="fw-bold mb-1">Persiapkan Dirimu Sebelum Seminar!</h5>
-                    <p class="mb-0 small opacity-75">
+                    <h5 class="fw-bold mb-1 text-dark">Persiapkan Dirimu Sebelum Seminar!</h5>
+                    <p class="mb-0 small text-dark">
                         Baca dengan seksama panduan di bawah ini agar seminar kamu berjalan lancar tanpa kendala ✨
                     </p>
                 </div>
@@ -102,7 +101,9 @@
                         <option value="">Semua Tipe</option>
                         <option value="proposal" <?= $filter == 'proposal' ? 'selected' : '' ?>>Seminar Proposal
                         </option>
-                        <option value="komprehensif" <?= $filter == 'komprehensif' ? 'selected' : '' ?>>Seminar
+                        <option value="hasil" <?= $filter == 'hasil' ? 'selected' : '' ?>>Seminar Hasil
+                        </option>
+                        <option value="komprehensif" <?= $filter == 'komprehensif' ? 'selected' : '' ?>>Ujian
                             Komprehensif
                         </option>
                     </select>

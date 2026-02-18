@@ -12,14 +12,29 @@
     <!-- Statistik -->
     <section class="row g-4">
         <?php 
-      $stats = [
-        ['title'=>'Pengguna', 'count'=>$total_pengguna, 'icon'=>'fa-user', 'color'=>'#3b82f6'],
-        ['title'=>'Dosen', 'count'=>$total_dosen, 'icon'=>'fa-chalkboard-teacher', 'color'=>'#10b981'],
-        ['title'=>'Mahasiswa', 'count'=>$total_mahasiswa, 'icon'=>'fa-users', 'color'=>'#6366f1'],
-        ['title'=>'Program Studi', 'count'=>$total_prodi, 'icon'=>'fa-graduation-cap', 'color'=>'#8b5cf6'],
-      ];
-      foreach($stats as $s):
-    ?>
+            $prodi_admin = $this->session->userdata('prodi'); // ambil nama prodi dari session
+            $is_super_admin = empty($prodi_admin);
+
+            // Buat daftar statistik dinamis
+            $stats = [];
+
+            if ($is_super_admin) {
+                // Super Admin: tampil semua
+                $stats = [
+                    ['title'=>'Pengguna', 'count'=>$total_pengguna, 'icon'=>'fa-user', 'color'=>'#3b82f6'],
+                    ['title'=>'Dosen', 'count'=>$total_dosen, 'icon'=>'fa-chalkboard-teacher', 'color'=>'#10b981'],
+                    ['title'=>'Mahasiswa', 'count'=>$total_mahasiswa, 'icon'=>'fa-users', 'color'=>'#6366f1'],
+                    ['title'=>'Program Studi', 'count'=>$total_prodi, 'icon'=>'fa-graduation-cap', 'color'=>'#8b5cf6'],
+                ];
+            } else {
+                // Admin Prodi: tampil sebagian aja
+                $stats = [
+                    ['title'=>'Dosen', 'count'=>$total_dosen, 'icon'=>'fa-chalkboard-teacher', 'color'=>'#10b981'],
+                    ['title'=>'Mahasiswa', 'count'=>$total_mahasiswa, 'icon'=>'fa-users', 'color'=>'#6366f1'],
+                ];
+            }
+        foreach($stats as $s):
+        ?>
         <div class="col-6 col-lg-3 col-md-6">
             <div class="border-0 shadow-sm card h-100" style="border-radius:1rem;">
                 <div class="py-4 text-center card-body">
@@ -38,19 +53,23 @@
     </section>
 
     <!-- Profil dan informasi sistem -->
-    <section class="row g-4 mt-2">
+    <section class="mt-2 row g-4">
         <div class="col-12 col-lg-4">
             <div class="border-0 shadow-sm card h-100" style="border-radius:1rem;">
                 <div class="p-4 text-center card-body">
                     <?php 
-            $photo = $this->session->userdata('photo');
-            $photo_url = $photo ? base_url('uploads/photo/'.$photo) : base_url('assets/img/default-profile.jpg');
-          ?>
+                        $photo = $this->session->userdata('photo');
+                        $photo_url = $photo ? base_url('uploads/photo/'.$photo) : base_url('assets/img/default-profile.jpg');
+                    ?>
                     <img src="<?= $photo_url ?>" alt="Foto Profil" class="mb-3 shadow-sm rounded-circle"
                         style="width:100px; height:100px; object-fit:cover;">
                     <h5 class="mb-1 fw-bold text-primary"><?= $this->session->userdata('fullname'); ?></h5>
                     <p class="mb-2 text-muted small">@<?= $this->session->userdata('username'); ?></p>
-                    <span class="px-3 py-2 shadow-sm badge bg-light text-dark">Administrator</span>
+                    <?php if ($is_super_admin): ?>
+                    <span class="px-3 py-2 shadow-sm badge bg-light text-dark">Super Admin</span>
+                    <?php else: ?>
+                    <span class="px-3 py-2 shadow-sm badge bg-light text-dark">Admin Prodi: <?= $prodi_admin; ?></span>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -105,8 +124,6 @@
         </div>
     </div>
 </div>
-
-<!-- Script Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
@@ -166,8 +183,6 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 </script>
-
-
 <?php elseif ($this->session->userdata('role') == 2): ?>
 <div class="page-content">
     <section class="row">
@@ -234,40 +249,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 </div>
             </div>
         </div>
-
-        <div class="mb-4 border-0 shadow-sm card" style="border-left:4px solid #0ea5e9;">
-            <div class="card-body d-flex align-items-start">
-                <div class="flex-shrink-0">
-                    <i class="bi bi-lightbulb text-primary fs-3 me-3"></i>
-                </div>
-                <div>
-                    <h6 class="mb-1 fw-bold text-primary">Motivasi Hari Ini</h6>
-                    <?php 
-                        $quotes = [
-                            "Setiap revisi membawa kamu selangkah lebih dekat ke wisuda.",
-                            "Skripsi bukan soal cepat, tapi soal konsisten ngerjainnya.",
-                            "Dosen pembimbing bukan musuh, tapi GPS menuju kelulusanmu.",
-                            "Bab 1 memang berat, tapi Bab 5 adalah bukti perjuanganmu.",
-                            "Nikmati prosesnya, karena skripsi cuma sekali — tapi gelar selamanya.",
-                            "Ingat, yang lulus duluan bukan yang paling jenius, tapi yang paling tekun.",
-                            "Kopi boleh dingin, tapi semangat bimbingan harus tetap panas.",
-                            "Jangan takut revisi, takutlah kalau nggak ada kemajuan sama sekali.",
-                            "Skripsi bukan akhir segalanya, tapi awal kariermu yang sesungguhnya.",
-                            "Ketik aja terus, nanti halaman 100 juga lewat sendiri."
-                        ];
-                        $quote = $quotes[array_rand($quotes)];
-                    ?>
-                    <p class="mb-0 text-secondary fst-italic small">“<?= $quote; ?>”</p>
-                </div>
-            </div>
-        </div>
-
         <div class="row">
             <div class="mb-4 col-lg-4 col-md-6">
                 <div class="border-0 shadow-sm card h-100">
                     <div class="text-center card-body">
                         <i class="mb-3 bi bi-person-badge fs-1 text-primary"></i>
-                        <h6 class="mb-1 fw-bold text-dark">Kuota Bimbingan</h6>
+                        <h6 class="mb-1 fw-bold">Kuota Bimbingan</h6>
                         <p class="mb-2 text-muted small">Jumlah mahasiswa yang dapat dibimbing</p>
                         <h3 class="fw-bold text-primary">
                             <?= $kuota['kuota_terpakai'] ?? 0; ?>/<?= $kuota['kuota_total'] ?? 0; ?></h3>
@@ -284,23 +271,21 @@ document.addEventListener("DOMContentLoaded", function() {
                     </div>
                 </div>
             </div>
-
             <div class="mb-4 col-lg-4 col-md-6">
                 <div class="border-0 shadow-sm card h-100">
                     <div class="text-center card-body">
                         <i class="mb-3 bi bi-people fs-1 text-success"></i>
-                        <h6 class="mb-1 fw-bold text-dark">Mahasiswa Bimbingan</h6>
+                        <h6 class="mb-1 fw-bold">Mahasiswa Bimbingan</h6>
                         <p class="mb-2 text-muted small">Mahasiswa aktif di bawah bimbingan Anda</p>
                         <h3 class="fw-bold text-success"><?= $total_mahasiswa ?? 0; ?></h3>
                     </div>
                 </div>
             </div>
-
             <div class="mb-4 col-lg-4 col-md-6">
                 <div class="border-0 shadow-sm card h-100">
                     <div class="text-center card-body">
                         <i class="mb-3 bi bi-calendar-event fs-1 text-warning"></i>
-                        <h6 class="mb-1 fw-bold text-dark">Jadwal Seminar</h6>
+                        <h6 class="mb-1 fw-bold">Jadwal Seminar</h6>
                         <p class="mb-2 text-muted small">Jumlah seminar yang akan datang</p>
                         <h3 class="fw-bold text-warning"><?= $total_seminar ?? 0; ?></h3>
                     </div>
@@ -312,9 +297,9 @@ document.addEventListener("DOMContentLoaded", function() {
 <div class="modal fade" id="editProfilDosen" tabindex="-1" aria-labelledby="editProfilDosenLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="border-0 shadow-lg modal-content">
-            <div class="text-white modal-header bg-primary">
+            <div class="text-white modal-header">
                 <h5 class="modal-title" id="editProfilDosenLabel">
-                    <i class="bi bi-pencil-square"></i> Edit Profil Dosen
+                    Edit Profil Dosen
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
                     aria-label="Close"></button>
@@ -333,13 +318,21 @@ document.addEventListener("DOMContentLoaded", function() {
                         </div>
                         <div class="col-md-6">
                             <label for="nidn" class="form-label fw-semibold">NIDN</label>
+                            <input hidden name="nidn_lama" value="<?= $dosen['nidn'] ?? ''; ?>">
                             <input type="text" name="nidn" id="nidn" class="form-control"
-                                value="<?= $dosen['nidn'] ?? ''; ?>" disabled>
+                                value="<?= $dosen['nidn'] ?? ''; ?>">
                         </div>
                         <div class="col-md-6">
                             <label for="prodi" class="form-label fw-semibold">Program Studi</label>
-                            <input type="text" name="prodi" id="prodi" class="form-control"
-                                value="<?= $dosen['prodi'] ?? ''; ?>" disabled>
+                            <select name="prodi" id="prodi" class="form-select" required>
+                                <option value="">- Pilih Program Studi -</option>
+                                <?php foreach ($prodi as $p): ?>
+                                <option value="<?= $p['nama_prodi']; ?>"
+                                    <?= isset($dosen['prodi']) && $dosen['prodi'] == $p['nama_prodi'] ? 'selected' : ''; ?>>
+                                    <?= $p['kode_prodi']; ?> - <?= $p['nama_prodi']; ?>
+                                </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                         <div class="col-md-6">
                             <label for="bidang_keahlian" class="form-label fw-semibold">Bidang Keahlian</label>
@@ -348,8 +341,16 @@ document.addEventListener("DOMContentLoaded", function() {
                         </div>
                         <div class="col-md-6">
                             <label for="jabatan" class="form-label fw-semibold">Jabatan</label>
-                            <input type="text" name="jabatan" id="jabatan" class="form-control"
-                                value="<?= $dosen['jabatan'] ?? ''; ?>">
+                            <select name="jabatan" id="jabatan" class="form-select">
+                                <option value="Lektor"
+                                    <?= isset($Lektor['jabatan']) && $Lektor['jabatan'] == 'Lektor' ? 'selected' : ''; ?>>
+                                    Lektor
+                                </option>
+                                <option value="Asisten Ahli"
+                                    <?= isset($dosen['jabatan']) && $dosen['jabatan'] == 'Asisten Ahli' ? 'selected' : ''; ?>>
+                                    Asisten Ahli
+                                </option>
+                            </select>
                         </div>
                         <div class="col-md-6">
                             <label for="kontak" class="form-label fw-semibold">Kontak</label>
@@ -443,22 +444,36 @@ document.addEventListener("DOMContentLoaded", function() {
                 </div>
             </div>
         </div>
+        <?php if ($status_pengajuan != 'Disetujui'): ?>
+        <div class="col-12">
+            <div class="alert alert-warning d-flex align-items-center">
+                <div class="">
+                    <i class="bi bi-exclamation-triangle me-2 fs-5"></i>
+                </div>
+                <div>
+                    Kamu belum dapat memilih pembimbing. Silahkan lengkapi pengajuan berkas terlebih dahulu.
+                </div>
+            </div>
+        </div>
+        <?php endif; ?>
         <?php if (!empty($judul) && $judul['status'] == 'Diterima'): ?>
-        <div class="mb-3 border-0 shadow-sm card">
-            <div class="card-body border-3">
-                <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center">
-                    <div class="mb-2 mb-sm-0 me-sm-3 text-success">
-                        <i class="bi bi-mortarboard-fill fs-2"></i>
-                    </div>
-                    <div class="flex-grow-1">
-                        <h6 class="mb-1 fw-bold text-success">Selamat! Judul Skripsimu Telah Disetujui 🎉</h6>
-                        <p class="mb-2 text-secondary small">
-                            Semua pembimbing dan kaprodi telah menyetujui judul skripsimu.
-                            Kamu sudah dapat melanjutkan ke tahap <strong>penyusunan proposal dan pelaksanaan
-                                penelitian</strong>.
-                        </p>
-                        <div class="px-3 py-2 rounded bg-success-subtle text-success fw-semibold small text-break">
-                            <i class="bi bi-journal-text me-1"></i> <?= $judul['judul']; ?>
+        <div class="col-12">
+            <div class="mb-3 border-0 shadow-sm card">
+                <div class="card-body border-3">
+                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center">
+                        <div class="mb-2 mb-sm-0 me-sm-3 text-success">
+                            <i class="bi bi-mortarboard-fill fs-2"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 fw-bold text-success">Selamat! Judul Skripsimu Telah Disetujui 🎉</h6>
+                            <p class="mb-2 text-secondary small">
+                                Semua pembimbing dan kaprodi telah menyetujui judul skripsimu.
+                                Kamu sudah dapat melanjutkan ke tahap <strong>penyusunan proposal dan pelaksanaan
+                                    penelitian</strong>.
+                            </p>
+                            <div class="px-3 py-2 rounded bg-success-subtle text-success fw-semibold small text-break">
+                                <i class="bi bi-journal-text me-1"></i> <?= $judul['judul']; ?>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -467,55 +482,29 @@ document.addEventListener("DOMContentLoaded", function() {
         <?php endif; ?>
 
         <?php if (!empty($judul) && $judul['status'] == 'Ditolak'): ?>
-        <div class="mb-3 border-0 shadow-sm card">
-            <div class="card-body border-3">
-                <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center">
-                    <div class="mb-2 mb-sm-0 me-sm-3 text-danger">
-                        <i class="bi bi-x-octagon fs-2"></i>
-                    </div>
-                    <div class="flex-grow-1">
-                        <h6 class="mb-1 fw-bold text-danger">Judul Skripsimu Ditolak</h6>
-                        <p class="mb-2 text-secondary small">
-                            Salah satu atau beberapa pihak menolak judulmu. Silakan ajukan judul baru.
-                        </p>
-                        <a href="<?= base_url('mahasiswa/pengajuanjudul') ?>"
-                            class="mt-1 btn btn-sm btn-outline-danger">
-                            <i class="bi bi-plus-circle"></i> Ajukan Judul Baru
-                        </a>
+        <div class="col-12">
+            <div class="mb-3 border-0 shadow-sm card">
+                <div class="card-body border-3">
+                    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center">
+                        <div class="mb-2 mb-sm-0 me-sm-3 text-danger">
+                            <i class="bi bi-x-octagon fs-2"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1 fw-bold text-danger">Judul Skripsimu Ditolak</h6>
+                            <p class="mb-2 text-secondary small">
+                                Salah satu atau beberapa pihak menolak judulmu. Silakan ajukan judul baru.
+                            </p>
+                            <a href="<?= base_url('mahasiswa/pengajuanjudul') ?>"
+                                class="mt-1 btn btn-sm btn-outline-danger">
+                                <i class="bi bi-plus-circle"></i> Ajukan Judul Baru
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
         <?php endif; ?>
 
-        <div class="border-0 shadow-sm card" style="border-left:4px solid #3b82f6;">
-            <div class="card-body d-flex align-items-start">
-                <div class="flex-shrink-0">
-                    <i class="bi bi-lightbulb text-primary fs-3 me-3"></i>
-                </div>
-                <div>
-                    <h6 class="mb-1 fw-bold text-primary">Motivasi Hari Ini</h6>
-                    <?php 
-                $quotes = [
-                    "Setiap revisi membawa kamu selangkah lebih dekat ke wisuda.",
-                    "Skripsi bukan soal cepat, tapi soal konsisten ngerjainnya.",
-                    "Dosen pembimbing bukan musuh, tapi GPS menuju kelulusanmu.",
-                    "Bab 1 memang berat, tapi Bab 5 adalah bukti perjuanganmu.",
-                    "Nikmati prosesnya, karena skripsi cuma sekali — tapi gelar selamanya.",
-                    "Ingat, yang lulus duluan bukan yang paling jenius, tapi yang paling tekun.",
-                    "Kopi boleh dingin, tapi semangat bimbingan harus tetap panas.",
-                    "Jangan takut revisi, takutlah kalau nggak ada kemajuan sama sekali.",
-                    "Skripsi bukan akhir segalanya, tapi awal kariermu yang sesungguhnya.",
-                    "Ketik aja terus, nanti halaman 100 juga lewat sendiri."
-                ];
-                $quote = $quotes[array_rand($quotes)];
-            ?>
-                    <p class="mb-0 text-secondary fst-italic small">
-                        “<?= $quote; ?>”
-                    </p>
-                </div>
-            </div>
-        </div>
         <div class="mb-4 col-12 col-lg-6">
             <div class="border-0 shadow-sm card">
                 <div class="text-white card-header bg-success">
@@ -637,11 +626,11 @@ document.addEventListener("DOMContentLoaded", function() {
             aria-hidden="true">
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="border-0 shadow-lg modal-content">
-                    <div class="text-white modal-header bg-primary">
-                        <h5 class="modal-title" id="editProfilModalLabel"><i class="bi bi-pencil-square"></i> Edit
+                    <div class="text-white modal-header">
+                        <h5 class="modal-title" id="editProfilModalLabel">Edit
                             Profil
                             Mahasiswa</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        <button type="button" class="btn-close btn-close" data-bs-dismiss="modal"
                             aria-label="Close"></button>
                     </div>
                     <form action="<?= base_url('admin/dashboard/update_profil_mahasiswa') ?>" method="post"
@@ -660,23 +649,46 @@ document.addEventListener("DOMContentLoaded", function() {
                                 </div>
                                 <div class="col-md-6">
                                     <label for="nim" class="form-label fw-semibold">NIM</label>
+                                    <input hidden name="nim_lama" value="<?= $mahasiswa['nim'] ?? '' ?>">
                                     <input type="text" name="nim" id="nim" class="form-control"
-                                        value="<?= $mahasiswa['nim'] ?? '' ?>" disabled>
+                                        value="<?= $mahasiswa['nim'] ?? '' ?>" required>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="jenis_kelamin" class="form-label fw-semibold">Jenis Kelamin</label>
-                                    <input type="text" name="jenis_kelamin" id="jenis_kelamin" class="form-control"
-                                        value="<?= $mahasiswa['jenis_kelamin'] ?? '' ?>" disabled>
+                                    <label for="jenis_kelamin">Jenis Kelamin</label>
+                                    <select name="jenis_kelamin" id="jenis_kelamin" class="form-control">
+                                        <option value="">- Pilih Jenis Kelamin -</option>
+                                        <option value="Laki-laki"
+                                            <?=set_select('jenis_kelamin', 'Laki-laki', ($mahasiswa['jenis_kelamin']=='Laki-laki'))?>>
+                                            Laki-laki</option>
+                                        <option value="Perempuan"
+                                            <?=set_select('jenis_kelamin', 'Perempuan', ($mahasiswa['jenis_kelamin']=='Perempuan'))?>>
+                                            Perempuan</option>
+                                    </select>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="prodi" class="form-label fw-semibold">Program Studi</label>
-                                    <input type="text" name="prodi" id="prodi" class="form-control"
-                                        value="<?= $mahasiswa['prodi'] ?? '' ?>" disabled>
+                                    <select name="prodi" id="prodi" class="form-select" required>
+                                        <option value="">- Pilih Program Studi -</option>
+                                        <?php foreach ($prodi as $p): ?>
+                                        <option value="<?= $p['nama_prodi']; ?>"
+                                            <?= isset($mahasiswa['prodi']) && $mahasiswa['prodi'] == $p['nama_prodi'] ? 'selected' : ''; ?>>
+                                            <?= $p['kode_prodi']; ?> - <?= $p['nama_prodi']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="konsentrasi" class="form-label fw-semibold">Konsentrasi</label>
-                                    <input type="text" name="konsentrasi" id="konsentrasi" class="form-control"
-                                        value="<?= $mahasiswa['konsentrasi'] ?? '' ?>" disabled>
+                                    <label for="konsentrasi">Konsentrasi</label>
+                                    <select name="konsentrasi" id="konsentrasi" class="form-control">
+                                        <option value="">- Pilih Konsentrasi -</option>
+                                        <?php foreach ($konsentrasi as $k): ?>
+                                        <option value="<?= $k['konsentrasi']; ?>"
+                                            <?= isset($mahasiswa['konsentrasi']) && $mahasiswa['konsentrasi'] == $k['konsentrasi'] ? 'selected' : ''; ?>>
+                                            <?= $k['konsentrasi']; ?> - <?= $k['prodi']; ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="tempat_lahir" class="form-label fw-semibold">Tempat Lahir</label>

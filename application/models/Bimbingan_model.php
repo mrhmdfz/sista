@@ -129,5 +129,24 @@ class Bimbingan_model extends CI_Model
         ->get()
         ->result_array();
     }
-    
+    public function getAllSummaryByProdi($prodi)
+    {
+        return $this->db->select('
+            b.id_mahasiswa,
+            b.id_dosen,
+            m.nama AS nama_mahasiswa,
+            d.nama AS nama_dosen,
+            COUNT(b.id_bimbingan) AS total_chat,
+            MAX(b.created_at) AS last_chat
+        ')
+        ->from('tbl_bimbingan b')
+        ->join('tbl_mahasiswa m', 'b.id_mahasiswa = m.id_user')
+        ->join('tbl_dosen d', 'b.id_dosen = d.id_dosen')
+        ->where('m.prodi', $prodi)
+        ->group_by(['b.id_mahasiswa', 'b.id_dosen'])
+        ->order_by('last_chat', 'DESC')
+        ->get()
+        ->result_array();
+    }
+
 }

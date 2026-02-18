@@ -83,10 +83,14 @@ if (file_exists($logo_path)) {
     <!-- Tanda Tangan -->
     <div class="ttd">
         <p>Pagar Alam, <?= tgl_indo(date('Y-m-d')); ?></p>
-        <p>Ketua Program Studi Teknik Informatika</p>
+        <p>Ketua Program Studi <?= htmlspecialchars($prodi ?? ''); ?></p>
         <img src="<?= $logo_base64; ?>" alt="Logo ITPA" style="margin-top:10px; width:125px;">
-        <p style="margin-top:20px; font-weight:bold; text-decoration:underline;">Desi Puspita, M.Kom</p>
-        <p style=" font-weight:bold; text-decoration:underline;">NIDN: 1234567890</p>
+        <p style="margin-top:20px; font-weight:bold; text-decoration:underline;">
+            <?= htmlspecialchars($kaprodi['ketua_prodi']); ?>
+        </p>
+        <p style="font-weight:bold; text-decoration:underline;">
+            NIDN: <?= htmlspecialchars($kaprodi['nidn_ketua_prodi']); ?>
+        </p>
     </div>
     <?php endif; ?>
 
@@ -104,10 +108,14 @@ if (file_exists($logo_path)) {
     <!-- Tanda Tangan -->
     <div class="ttd">
         <p>Pagar Alam, <?= tgl_indo(date('Y-m-d')); ?></p>
-        <p>Ketua Program Studi Teknik Informatika</p>
+        <p>Ketua Program Studi <?= htmlspecialchars($prodi ?? ''); ?></p>
         <img src="<?= $logo_base64; ?>" alt="Logo ITPA" style="margin-top:10px; width:125px;">
-        <p style="margin-top:20px; font-weight:bold; text-decoration:underline;">Desi Puspita, M.Kom</p>
-        <p style=" font-weight:bold; text-decoration:underline;">NIDN: 1234567890</p>
+        <p style="margin-top:20px; font-weight:bold; text-decoration:underline;">
+            <?= htmlspecialchars($kaprodi['ketua_prodi']); ?>
+        </p>
+        <p style="font-weight:bold; text-decoration:underline;">
+            NIDN: <?= htmlspecialchars($kaprodi['nidn_ketua_prodi']); ?>
+        </p>
     </div>
     <?php endif; ?>
     <?php if (!empty($komprehensif)): ?>
@@ -124,10 +132,14 @@ if (file_exists($logo_path)) {
     <!-- Tanda Tangan -->
     <div class="ttd">
         <p>Pagar Alam, <?= tgl_indo(date('Y-m-d')); ?></p>
-        <p>Ketua Program Studi Teknik Informatika</p>
+        <p>Ketua Program Studi <?= htmlspecialchars($prodi ?? ''); ?></p>
         <img src="<?= $logo_base64; ?>" alt="Logo ITPA" style="margin-top:10px; width:125px;">
-        <p style="margin-top:20px; font-weight:bold; text-decoration:underline;">Desi Puspita, M.Kom</p>
-        <p style=" font-weight:bold; text-decoration:underline;">NIDN: 1234567890</p>
+        <p style="margin-top:20px; font-weight:bold; text-decoration:underline;">
+            <?= htmlspecialchars($kaprodi['ketua_prodi']); ?>
+        </p>
+        <p style="font-weight:bold; text-decoration:underline;">
+            NIDN: <?= htmlspecialchars($kaprodi['nidn_ketua_prodi']); ?>
+        </p>
     </div>
     <?php endif; ?>
 </body>

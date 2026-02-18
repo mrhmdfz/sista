@@ -17,7 +17,16 @@ class Skripsi extends CI_Controller
     public function index()
     {
         $data = Config('Skripsi');
-        $data['skripsi'] = $this->Skripsi_model->getAllJoinMahasiswa(); // gabung tabel
+        $id_user = $this->session->userdata('id');
+        $user = $this->db->get_where('tbl_users', ['id_user' => $id_user])->row_array();
+
+        if (!empty($user['prodi'])) {
+            // Admin Prodi: hanya lihat data sesuai prodi
+            $data['skripsi'] = $this->Skripsi_model->getAllJoinMahasiswaByProdi($user['prodi']);
+        } else {
+            // Superadmin: lihat semua
+            $data['skripsi'] = $this->Skripsi_model->getAllJoinMahasiswa();
+        }
         $this->template->load('admin/layout/template', 'admin/data/skripsi/index', $data);
     }
 

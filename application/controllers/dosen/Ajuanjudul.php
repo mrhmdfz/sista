@@ -24,10 +24,10 @@ class Ajuanjudul extends CI_Controller
 
     public function index()
     {
-        $data = Config('Ajuan Judul');
+        $data    = Config('Ajuan Judul');
         $id_user = $this->session->userdata('id');
 
-        $dosen = $this->Dosen_model->getByUserId($id_user);
+        $dosen    = $this->Dosen_model->getByUserId($id_user);
         $id_dosen = $dosen['id_dosen'];
 
         $data['dosen'] = $dosen;
@@ -37,22 +37,23 @@ class Ajuanjudul extends CI_Controller
 
         $this->template->load('admin/layout/template', 'admin/dosen/ajuanjudul/index', $data);
     }
-    
+
     public function detail($id_judul)
     {
-        $data = Config('Ajuan Judul');
-        $id_user = $this->session->userdata('id');
-        $dosen = $this->Dosen_model->getByUserId($id_user);
+        $data     = Config('Ajuan Judul');
+        $id_user  = $this->session->userdata('id');
+        $dosen    = $this->Dosen_model->getByUserId($id_user);
         $id_dosen = $dosen['id_dosen'];
 
-        $data['judul'] = $this->Judul_model->getDetailJudulById($id_judul);
+        $data['judul']      = $this->Judul_model->getDetailJudulById($id_judul);
+        $data['pembimbing'] = $this->Pembimbing_model->getRelasiByDosen($id_dosen);
 
         // Cek apakah dosen ini adalah pembimbing aktif mahasiswa tersebut
         $isPembimbing = $this->db->where('id_dosen', $id_dosen)
-                                ->where('id_mahasiswa', $data['judul']['id_mahasiswa'])
-                                ->where('status', 'Disetujui')
-                                ->get('tbl_pembimbing')
-                                ->num_rows();
+            ->where('id_mahasiswa', $data['judul']['id_mahasiswa'])
+            ->where('status', 'Disetujui')
+            ->get('tbl_pembimbing')
+            ->num_rows();
 
         if ($isPembimbing == 0) {
             $this->session->set_flashdata('danger', 'Anda tidak memiliki akses ke data ini.');
@@ -65,8 +66,8 @@ class Ajuanjudul extends CI_Controller
 
     public function diterima($id_judul)
     {
-        $user_id = $this->session->userdata('id');
-        $dosen = $this->Dosen_model->getByUserId($user_id);
+        $user_id    = $this->session->userdata('id');
+        $dosen      = $this->Dosen_model->getByUserId($user_id);
         $pembimbing = $this->Pembimbing_model->getRelasiByDosen($dosen['id_dosen']);
 
         $field = $pembimbing['tipe'] == 'utama' ? 'acc_utama' : 'acc_pendamping';
@@ -80,35 +81,44 @@ class Ajuanjudul extends CI_Controller
 
     public function ditolak($id_judul)
     {
-        $user_id = $this->session->userdata('id');
-        $dosen = $this->Dosen_model->getByUserId($user_id);
-        $pembimbing = $this->Pembimbing_model->getRelasiByDosen($dosen['id_dosen']);
-
-        $field = $pembimbing['tipe'] == 'utama' ? 'acc_utama' : 'acc_pendamping';
-
-        $this->Judul_model->updateAcc($id_judul, $field, 'Ditolak');
-        $this->_cekStatusFinal($id_judul);
-
-        $this->session->set_flashdata('danger', 'Judul skripsi telah ditolak.');
-        redirect('dosen/ajuanjudul');
+        $user_id        = $this->session->userdata('id');
+        $dosen          = $this->Dosen_model->getByUserId($user_id);
+        $pembimbing     = $this->Pembimbing_model->getRelasiByDosen($dosen['id_dosen']);
+        $field_acc      = $pembimbing['tipe'] == 'utama' ? 'acc_utama' : 'acc_pendamping';
+        $field_komentar = ($pembimbing['tipe'] == 'utama') ? 'komentar_utama' : 'komentar_pendamping';
+        $komentar       = trim($this->input->post('komentar'));
+        if ($this->input->post('komentar') == null) {
+            $this->Judul_model->updateAcc($id_judul, $field_acc
+                , 'Ditolak');
+            $this->_cekStatusFinal($id_judul);
+            $this->session->set_flashdata('danger', 'Judul skripsi telah ditolak.');
+            redirect('dosen/ajuanjudul');
+        } else {
+            $this->Judul_model->updateKomentar($id_judul, $field_komentar
+                , $komentar);
+            $this->Judul_model->updateAcc($id_judul, $field_acc
+                , 'Ditolak');
+            $this->_cekStatusFinal($id_judul);
+            $this->session->set_flashdata('danger', 'Judul skripsi telah ditolak.');
+            redirect('dosen/ajuanjudul/');
+        }
     }
 
     private function _cekStatusFinal($id_judul)
     {
         $judul = $this->Judul_model->getById($id_judul);
 
-        if ($judul['acc_utama'] == 'Diterima' && 
-            $judul['acc_pendamping'] == 'Diterima' && 
+        if ($judul['acc_utama'] == 'Diterima' &&
+            $judul['acc_pendamping'] == 'Diterima' &&
             $judul['acc_admin'] == 'Diterima') {
             $this->Judul_model->updateStatus($id_judul, 'Diterima');
-        } 
-        elseif ($judul['acc_utama'] == 'Ditolak' || 
-                $judul['acc_pendamping'] == 'Ditolak' || 
-                $judul['acc_admin'] == 'Ditolak') {
+        } elseif ($judul['acc_utama'] == 'Ditolak' ||
+            $judul['acc_pendamping'] == 'Ditolak' ||
+            $judul['acc_admin'] == 'Ditolak') {
             $this->Judul_model->updateStatus($id_judul, 'Ditolak');
-        } 
-        else {
+        } else {
             $this->Judul_model->updateStatus($id_judul, 'Sedang Diajukan');
         }
     }
+
 }

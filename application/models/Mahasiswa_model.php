@@ -81,19 +81,55 @@ class Mahasiswa_model extends CI_Model
 
         return $data;
     }
+
+    public function getByProdi($nama_prodi)
+    {
+        return $this->db->get_where('tbl_mahasiswa', ['prodi' => $nama_prodi])->result_array();
+    }
     
+    public function getMahasiswaByProdi($prodi)
+    {
+        return $this->db->get_where('tbl_mahasiswa', ['prodi' => $prodi])->result_array();
+    }
+
+    public function getMahasiswaSudahAjukanJudul()
+    {
+        $this->db->select('m.id_user as id_mahasiswa, m.nama, m.nim, m.prodi');
+        $this->db->from('tbl_mahasiswa m');
+        $this->db->join('tbl_judul j', 'j.id_mahasiswa = m.id_user');
+        $this->db->where('j.status', 'Diterima'); // hanya judul diterima
+        $this->db->group_by('m.id_user');
+        $this->db->order_by('m.nama', 'ASC');
+        return $this->db->get()->result_array();
+    }
+
+    public function getMahasiswaSudahAjukanJudulByProdi($prodi)
+    {
+        $this->db->select('m.id_user as id_mahasiswa, m.nama, m.nim, m.prodi');
+        $this->db->from('tbl_mahasiswa m');
+        $this->db->join('tbl_judul j', 'j.id_mahasiswa = m.id_user');
+        $this->db->where('j.status', 'Diterima');
+        $this->db->where('m.prodi', $prodi);
+        $this->db->group_by('m.id_user');
+        $this->db->order_by('m.nama', 'ASC');
+        return $this->db->get()->result_array();
+    }
+
     public function getMahasiswaWithPembimbingLengkap()
     {
         $this->db->select('
             m.id_user AS id_mahasiswa,
             m.nama,
             m.nim,
+            j.id_judul,
             COUNT(CASE WHEN p.status = "Disetujui" THEN 1 END) AS total_pembimbing
         ');
         $this->db->from('tbl_mahasiswa m');
+        $this->db->join('tbl_judul j', 'j.id_mahasiswa = m.id_user', 'inner');
         $this->db->join('tbl_pembimbing p', 'p.id_mahasiswa = m.id_user', 'left');
+        $this->db->where('j.status', 'Diterima'); // ✅ hanya ambil judul yang diterima
         $this->db->group_by('m.id_user');
-        $this->db->having('total_pembimbing >=', 2);
+        $this->db->having('total_pembimbing >=', 2); // ✅ pastikan pembimbing lengkap
         $this->db->order_by('m.nama', 'ASC');
         return $this->db->get()->result_array();
     }

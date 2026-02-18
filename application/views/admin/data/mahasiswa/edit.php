@@ -27,19 +27,19 @@
                     <form action="<?=base_url('admin/mahasiswa/update');?>" method="POST" class="form form-vertical">
                         <div class="form-body">
                             <div class="form-group">
-                                <label for="nama">Nama Mahasiswa</label>
-                                <input type="hidden" name="id_mahasiswa" value="<?=$mahasiswa['id_mahasiswa'];?>">
-                                <input type="text" class="form-control" id="nama" name="nama"
-                                    placeholder="Masukkan nama lengkap mahasiswa"
-                                    value="<?=set_value('nama', $mahasiswa['nama']);?>">
-                                <div class="text-danger"><?=form_error('nama');?></div>
-                            </div>
-                            <div class="form-group">
                                 <label for="nim">NIM</label>
+                                <input type="hidden" name="id_mahasiswa" value="<?=$mahasiswa['id_mahasiswa'];?>">
                                 <input type="text" class="form-control" id="nim" name="nim"
                                     placeholder="Masukkan NIM mahasiswa"
                                     value="<?=set_value('nim', $mahasiswa['nim']);?>">
                                 <div class="text-danger"><?=form_error('nim');?></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="nama">Nama Mahasiswa</label>
+                                <input type="text" class="form-control" id="nama" name="nama"
+                                    placeholder="Masukkan nama lengkap mahasiswa"
+                                    value="<?=set_value('nama', $mahasiswa['nama']);?>">
+                                <div class="text-danger"><?=form_error('nama');?></div>
                             </div>
                             <div class="form-group">
                                 <label for="tempat_lahir">Tempat Lahir</label>
@@ -69,6 +69,11 @@
                             </div>
                             <div class="form-group">
                                 <label for="prodi">Program Studi</label>
+                                <?php if (count($prodi) == 1): ?>
+                                <input type="hidden" name="prodi" value="<?=$prodi[0]['nama_prodi'];?>">
+                                <input type="text" class="form-control"
+                                    value="<?=$prodi[0]['kode_prodi']?> - <?=$prodi[0]['nama_prodi']?>" readonly>
+                                <?php else: ?>
                                 <select name="prodi" id="prodi" class="form-control">
                                     <option value="">- Pilih Program Studi -</option>
                                     <?php foreach ($prodi as $p): ?>
@@ -78,31 +83,21 @@
                                     </option>
                                     <?php endforeach; ?>
                                 </select>
+                                <?php endif; ?>
                                 <div class="text-danger"><?=form_error('prodi');?></div>
                             </div>
                             <div class="form-group">
                                 <label for="konsentrasi">Konsentrasi</label>
                                 <select name="konsentrasi" id="konsentrasi" class="form-control">
-                                    <option value="">- Pilih Konsentrasi -</option>
-                                    <option value="Multimedia"
-                                        <?=set_select('konsentrasi', 'Multimedia', ($mahasiswa['konsentrasi']=='Multimedia'))?>>
-                                        Multimedia</option>
-                                    <option value="Data Sains"
-                                        <?=set_select('konsentrasi', 'Data Sains', ($mahasiswa['konsentrasi']=='Data Sains'))?>>
-                                        Data Sains</option>
-                                    <option value="Networking"
-                                        <?=set_select('konsentrasi', 'Networking', ($mahasiswa['konsentrasi']=='Networking'))?>>
-                                        Networking</option>
-                                    <option value="Air"
-                                        <?=set_select('konsentrasi', 'Air', ($mahasiswa['konsentrasi']=='Air'))?>>
-                                        Air</option>
-                                    <option value="Tanah"
-                                        <?=set_select('konsentrasi', 'Tanah', ($mahasiswa['konsentrasi']=='Tanah'))?>>
-                                        Tanah</option>
-                                    <option value="Lainnya"
-                                        <?=set_select('konsentrasi', 'Lainnya', ($mahasiswa['konsentrasi']=='Lainnya'))?>>
-                                        Lainnya</option>
+                                    <option value="" selected disabled>- Pilih Konsentrasi -</option>
+                                    <?php foreach ($konsentrasi as $k): ?>
+                                    <option value="<?=$k['konsentrasi']?>"
+                                        <?=set_select('konsentrasi', $k['konsentrasi'], (trim($mahasiswa['konsentrasi']) == $k['konsentrasi']))?>>
+                                        <?=$k['konsentrasi']?> - <?=$k['prodi']?>
+                                    </option>
+                                    <?php endforeach; ?>
                                 </select>
+                                <div class="text-danger"><?=form_error('konsentrasi');?></div>
                             </div>
                             <div class="form-group">
                                 <label for="alamat">Alamat</label>

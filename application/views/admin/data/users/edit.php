@@ -21,6 +21,7 @@
             <div class="card">
                 <div class="card-header">
                     <h4 class="card-title">Silahkan isi form dibawah ini!</h4>
+                    <p><?= validation_errors();?></p>
                 </div>
                 <div class="card-body">
                     <form action="<?=base_url('admin/users/update');?>" method="POST" class="form form-vertical"
@@ -29,6 +30,7 @@
                             <div class="form-group">
                                 <label for="fullname">Nama Lengkap</label>
                                 <input type="hidden" name="id_user" value="<?=$users['id_user'];?>">
+                                <input type="hidden" name="role" value="<?=$users['role'];?>">
                                 <input type="text" class="form-control" id="fullname" name="fullname"
                                     value="<?=set_value('fullname', $users['fullname'])?>">
                                 <div class="text-danger">
@@ -53,24 +55,6 @@
                             </div>
                             <?php if ($this->session->userdata('role') == '1'): ?>
                             <div class="form-group">
-                                <label for="role">Role</label>
-                                <select name="role" id="role" class="form-control">
-                                    <option value="1" <?php if ($users['role'] == '1') {echo 'selected';}?>>
-                                        Admin
-                                    </option>
-                                    <option value="2" <?php if ($users['role'] == '2') {echo 'selected';}?>>
-                                        Dosen
-                                    </option>
-                                    <option value="3" <?php if ($users['role'] == '3') {echo 'selected';}?>>
-                                        Mahasiswa
-                                    </option>
-                                </select>
-                                <div class="text-danger">
-                                    <?=form_error('role');?>
-                                </div>
-                            </div>
-                            <?php endif;?>
-                            <div class="form-group">
                                 <label for="status">Status</label>
                                 <select name="status" id="status" class="form-control">
                                     <option value="1" <?php if ($users['status'] == '1') {echo 'selected';}?>>
@@ -83,14 +67,33 @@
                                 <div class="text-danger">
                                     <?=form_error('status');?>
                                 </div>
-                                <div class="form-group">
-                                    <label for="photo">Ubah Foto Profil</label>
-                                    <input accept=".jpg, .png, .jpeg" type="file" class="form-control" id="photo"
-                                        name="photo">
-                                    <input type="hidden" value="<?=$users['photo'];?>" name="photo_lama">
-                                    <div class="text-danger">
-                                        <?=form_error('photo');?>
-                                    </div>
+                            </div>
+                            <?php else: ?>
+                            <input type="hidden" name="status" value="<?=$users['status'];?>">
+                            <?php endif; ?>
+                            <?php if ($this->session->userdata('role') == '1'): ?>
+                            <div class="form-group">
+                                <label for="prodi">Program Studi</label>
+                                <select name="prodi" id="prodi" class="form-control">
+                                    <option value="" <?= (empty($users['prodi'])) ? 'selected' : ''; ?>>
+                                        Tidak ada prodi</option>
+                                    <?php foreach ($prodi as $p): ?>
+                                    <option value="<?= $p['nama_prodi']; ?>"
+                                        <?= ($users['prodi'] == $p['nama_prodi']) ? 'selected' : ''; ?>>
+                                        <?= $p['kode_prodi']; ?> - <?= $p['nama_prodi']; ?>
+                                    </option>
+                                    <?php endforeach; ?>
+                                </select>
+                                <div class="text-danger"><?=form_error('prodi');?></div>
+                            </div>
+                            <?php endif; ?>
+                            <div class="form-group">
+                                <label for="photo">Ubah Foto Profil</label>
+                                <input accept=".jpg, .png, .jpeg" type="file" class="form-control" id="photo"
+                                    name="photo">
+                                <input type="hidden" value="<?=$users['photo'];?>" name="photo_lama">
+                                <div class="text-danger">
+                                    <?=form_error('photo');?>
                                 </div>
                             </div>
                             <div class="col-12 d-flex justify-content-end">

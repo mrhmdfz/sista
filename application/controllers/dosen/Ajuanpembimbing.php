@@ -41,12 +41,16 @@ class Ajuanpembimbing extends CI_Controller
         $id_dosen = $pembimbing['id_dosen'];
 
         // Kurangi kuota
-        $this->Kuota_model->kurangiKuota($id_dosen);
+        // $this->Kuota_model->kurangiKuota($id_dosen);
 
         // Update status
         $this->db->update('tbl_pembimbing', ['status' => 'Disetujui'], ['id_pembimbing' => $id_pembimbing]);
-        // hapus status yang pending jika dosen nya sama
-        $this->db->delete('tbl_pembimbing', ['id_dosen' => $id_dosen, 'status' => 'Pending', 'id_pembimbing !=' => $id_pembimbing]);
+        // hapus status yang pending jika dosen sudah disetujui
+        $this->db->where('id_mahasiswa', $pembimbing['id_mahasiswa']);
+        $this->db->where('tipe', $pembimbing['tipe']);
+        $this->db->where('status', 'Pending');
+        $this->db->delete('tbl_pembimbing');
+        
         $this->session->set_flashdata('success', 'Ajuan pembimbing telah disetujui!');
         redirect('dosen/ajuanpembimbing');
     }
@@ -60,9 +64,9 @@ class Ajuanpembimbing extends CI_Controller
         // update status
         $this->db->update('tbl_pembimbing', ['status' => 'Ditolak'], ['id_pembimbing' => $id_pembimbing]);
 
-        // opsional: hapus agar mahasiswa bisa pilih ulang tanpa menunggu
-        // $this->db->delete('tbl_pembimbing', ['id_mahasiswa' => $id_mahasiswa, 'tipe' => $tipe, 'status' => 'Ditolak']);
-
+        // kuota tidak berkurang karena ditolak
+        $this->Kuota_model->tambahKuota($pembimbing['id_dosen']);
+        
         $this->session->set_flashdata('danger', 'Ajuan pembimbing telah ditolak.');
         redirect('dosen/ajuanpembimbing');
     }

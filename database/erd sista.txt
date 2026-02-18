@@ -1,0 +1,40 @@
+db_sista_usr
+@sista_DB
+sista_itpa_usr
+
+Admin:
+1. Data dosen - Done
+2. Data mahasiswa - Done
+3. Data pembimbing - Done
+4. Atur penguji - Done
+4. Atur jadwal seminar - Done
+5. Atur penilaian proposal - Done
+6. Atur penilaian hasil - Done
+7. Atur penilaian skripsi - Done
+8. Kelola skripsi perbab - Done
+9. Lihat jurnal - Done
+10. Bimbingan online - Done
+11. Atur kuota pembimbing - Done
+12. Daftar judul skripsi - Done
+13. Data bidang keahlian - Done
+
+Dosen:
+1. Login - Done
+2. Biodata - Done
+3. Accept mahasiswa bimbingan yang milih - Done
+4. Bimbingan online - Done
+5. Lihat jadwal seminar - Done
+6. Entry nilai proposal - Done
+7. Entry nilai hasil - Done
+8. Entry nilai skripsi - Done
+
+Mahasiswa:
+1. Login - Done
+2. Biodata - Done
+3. Entry judul - Done
+4. Pilih pembimbing - Done
+5. Bimbingan online - Done
+6. Lihat jadwal seminar - Done
+7. Lihat nilai - Done
+8. Upload skripsi perbab - Done
+9. Upload Jurnal - Done

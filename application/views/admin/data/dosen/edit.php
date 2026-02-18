@@ -60,6 +60,11 @@
 
                             <div class="form-group">
                                 <label for="prodi">Program Studi</label>
+                                <?php if (count($prodi) == 1): ?>
+                                <input type="hidden" name="prodi" value="<?=$prodi[0]['nama_prodi'];?>">
+                                <input type="text" class="form-control"
+                                    value="<?=$prodi[0]['kode_prodi']?> - <?=$prodi[0]['nama_prodi']?>" readonly>
+                                <?php else: ?>
                                 <select name="prodi" id="prodi" class="form-control">
                                     <option value="">- Pilih Program Studi -</option>
                                     <?php foreach ($prodi as $p): ?>
@@ -69,6 +74,7 @@
                                     </option>
                                     <?php endforeach; ?>
                                 </select>
+                                <?php endif; ?>
                                 <div class="text-danger"><?=form_error('prodi');?></div>
                             </div>
 
@@ -93,7 +99,7 @@
                                     placeholder="Masukkan beberapa bidang keahlian"
                                     value="<?= htmlspecialchars($dosen['bidang_keahlian']); ?>">
                                 <div class="text-danger"><?= form_error('bidang_keahlian'); ?></div>
-                                <small class="text-muted d-block mt-1">
+                                <small class="mt-1 text-muted d-block">
                                     Contoh: <em>Data Sains, Pemrograman Web, Multimedia</em>
                                 </small>
                             </div>
@@ -102,6 +108,13 @@
                                 <label for="jabatan">Jabatan</label>
                                 <select name="jabatan" id="jabatan" class="form-control">
                                     <option value="">- Pilih Jabatan Fungsional -</option>
+                                    <option value="Profesor"
+                                        <?=set_select('jabatan', 'Profesor', ($dosen['jabatan']=='Profesor'))?>>Profesor
+                                    </option>
+                                    <option value="Lektor Kepala"
+                                        <?=set_select('jabatan', 'Lektor Kepala', ($dosen['jabatan']=='Lektor Kepala'))?>>
+                                        Lektor Kepala
+                                    </option>
                                     <option value="Lektor"
                                         <?=set_select('jabatan', 'Lektor', ($dosen['jabatan']=='Lektor'))?>>Lektor
                                     </option>
@@ -137,7 +150,7 @@
                                     placeholder="Masukkan username untuk login"
                                     value="<?=set_value('username', isset($dosen['username']) ? $dosen['username'] : '');?>">
                                 <div class="text-danger"><?=form_error('username');?></div>
-                                <small class="text-muted d-block mt-1">
+                                <small class="mt-1 text-muted d-block">
                                     Jika dikosongkan, username lama tidak akan berubah.
                                 </small>
                             </div>
@@ -147,7 +160,7 @@
                                 <input type="password" class="form-control" id="password" name="password"
                                     placeholder="Isi untuk mengganti password">
                                 <div class="text-danger"><?=form_error('password');?></div>
-                                <small class="text-muted d-block mt-1">
+                                <small class="mt-1 text-muted d-block">
                                     Kosongkan jika tidak ingin mengubah password.
                                 </small>
                             </div>

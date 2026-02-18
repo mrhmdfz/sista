@@ -22,9 +22,14 @@
         <div class="card-header d-flex justify-content-between align-items-center">
             <h5 class="card-title">Aspek Penilaian untuk <span class="text-primary"><?= $tipe['nama_tipe']; ?></span>
             </h5>
-            <a href="#" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahAspek">
-                <i class="bi bi-plus-circle"></i> Tambah Aspek
-            </a>
+            <div class="">
+                <a href="<?= base_url('admin/penilaian'); ?>" class="btn btn-secondary btn-sm">
+                    <i class="bi bi-arrow-left-circle"></i> Kembali
+                </a>
+                <a href="#" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahAspek">
+                    <i class="bi bi-plus-circle"></i> Tambah Aspek
+                </a>
+            </div>
         </div>
 
         <div class="card-body">
